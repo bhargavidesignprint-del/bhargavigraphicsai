@@ -73,11 +73,11 @@ Ready to get started? <a href="/request-a-quote">Request a quotation</a> or <a h
     updated: UPDATED,
     author: "Bhargavi Graphics Team",
     tags: ["offset printing", "digital printing", "bulk printing", "printing comparison"],
-    image: "/products/offset-printing-machine.jpg",
+    image: "/products/brochure-printing-1.jpg",
     content: `
 ## Offset vs Digital Printing: Making the Right Choice
 
-Choosing between offset and digital printing depends on your order quantity, budget, quality requirements, and timeline. Here's how to decide for your bulk printing project in Hyderabad.
+Choosing between offset and digital printing depends on your order quantity, budget, quality requirements, and timeline. Here's how to decide for your bulk printing project in Hyderabad. If you already know the method you need, explore our <a href="/offset-printing-hyderabad">offset printing</a> and <a href="/digital-printing-hyderabad">digital printing</a> services.
 
 ### Offset Printing
 
@@ -94,14 +94,14 @@ Best for: **Short runs and quick turnaround**
 
 - No printing plates needed — faster setup
 - Cost-effective for smaller quantities
-- Variable data printing (personalisation)
+- Useful for shorter runs and projects with frequent artwork updates
 - Slightly higher per-unit cost at large volumes
 
 ### Our Recommendation
 
-For large bulk printing orders, **offset printing** typically offers the best value. For smaller quantities or urgent needs, digital printing may be more suitable.
+For larger or repeat runs, **offset printing** can offer a lower unit cost once setup is spread across more copies. For shorter batches or changing artwork, **digital printing** may be more practical. The best option depends on the complete specification and quotation.
 
-${PRODUCTION_PARTNER_NOTE} Bhargavi Graphics coordinates offset printing for bulk orders, serving customers across Andhra Pradesh and Telangana from our base in Hyderabad. <a href="/request-a-quote">Request a quotation</a> today.
+${PRODUCTION_PARTNER_NOTE} Bhargavi Graphics coordinates offset and digital printing through production partners, serving customers across Andhra Pradesh and Telangana from our base in Hyderabad. Compare <a href="/offset-printing-hyderabad">offset printing in Hyderabad</a> with <a href="/digital-printing-hyderabad">digital printing in Hyderabad</a>, or <a href="/request-a-quote">request a quotation</a>.
 `,
   },
   {
@@ -182,7 +182,7 @@ ${STATEMENTS.moq} ${STATEMENTS.pricing} <a href="/flex-vinyl-printing">View serv
     updated: UPDATED,
     author: "Bhargavi Graphics Team",
     tags: ["MOQ", "turnaround", "bulk printing", "Hyderabad", "printing FAQ"],
-    image: "/products/offset-printing-machine.jpg",
+    image: "/products/flyers-pamphlets-1.jpg",
     content: `
 ## Minimum Order Quantity (MOQ) for Bulk Printing
 

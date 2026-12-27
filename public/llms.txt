@@ -21,13 +21,13 @@
 ## Service categories
 
 - [Packaging & Labels](https://www.wedobulkprinting.in/services/packaging-labels): Custom packaging, printed boards, pouches, labels and stickers for products and retail.
-- [Commercial & Marketing Print](https://www.wedobulkprinting.in/services/commercial-printing): Brochures, catalogues, flyers and pamphlets for marketing and events.
+- [Commercial & Marketing Print](https://www.wedobulkprinting.in/services/commercial-printing): Offset and digital printing, brochures, catalogues, flyers and pamphlets for marketing and events.
 - [Business Stationery & Cards](https://www.wedobulkprinting.in/services/business-stationery): Letterheads, visiting cards, bill books and ID cards for day-to-day business use.
 - [Healthcare & Institutional Printing](https://www.wedobulkprinting.in/services/healthcare-printing): OP files, X-ray covers and report covers for hospitals, clinics and offices.
 - [Signage & Displays](https://www.wedobulkprinting.in/services/signage-displays): Flex banners, vinyl prints, hoardings, stall branding and standees.
 - [Apparel, Bags & Promotional](https://www.wedobulkprinting.in/services/apparel-bags-promotional): T-shirts, cloth flags, screen printing, jute carry bags, gift items and key chains.
 
-## Services (18 services in six categories)
+## Services (20 services in six categories)
 
 ### Packaging & Labels
 
@@ -40,6 +40,8 @@
 
 - [Brochures / Catalogues](https://www.wedobulkprinting.in/brochure-printing): Bi-fold, tri-fold and multi-page brochures and catalogues.
 - [Flyers / Pamphlets](https://www.wedobulkprinting.in/flyers-pamphlets): Promotional flyers and pamphlets for marketing and events.
+- [Offset Printing](https://www.wedobulkprinting.in/offset-printing-hyderabad): Offset printing for larger runs of brochures, catalogues, flyers and business materials.
+- [Digital Printing](https://www.wedobulkprinting.in/digital-printing-hyderabad): Digital printing for short runs, smaller batches and flexible business print requirements.
 
 ### Business Stationery & Cards
 
@@ -72,8 +74,8 @@
 ## Key pages
 
 - [Home](https://www.wedobulkprinting.in/): All types of bulk printing solutions for Andhra Pradesh and Telangana.
-- [Services](https://www.wedobulkprinting.in/services): All 18 services grouped into six categories.
-- [Portfolio](https://www.wedobulkprinting.in/portfolio): 95 design and print samples across packaging, labels, visiting cards, brochures, flex and branding.
+- [Services](https://www.wedobulkprinting.in/services): All 20 services grouped into six categories.
+- [Portfolio](https://www.wedobulkprinting.in/portfolio): Selected design and print samples across packaging, labels, visiting cards, brochures, flex and branding.
 - [About](https://www.wedobulkprinting.in/about): Company background, how we work and service area.
 - [Contact](https://www.wedobulkprinting.in/contact): Phone, WhatsApp, email, hours and location.
 - [Request a Quote](https://www.wedobulkprinting.in/request-a-quote): Submit printing requirements for a manual quotation.
