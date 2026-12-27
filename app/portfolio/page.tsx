@@ -5,14 +5,6 @@ import portfolio from "@/data/portfolio.json";
 import { SITE, PRODUCTION_PARTNER_NOTE, waLink } from "@/lib/config";
 import { BUSINESS_ID, WEBSITE_ID } from "@/lib/schema";
 
-const CATEGORY_LABELS: Record<string, string> = {
-  ads: "Advertisements",
-  branding: "Branding",
-  brochure: "Brochures",
-  logo: "Logos",
-  package: "Packaging",
-};
-
 export const metadata: Metadata = {
   title: "Portfolio",
   description: `A selection of graphic design and print work by ${SITE.name} - brochures, advertisements, branding, logos and packaging.`,
