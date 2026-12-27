@@ -16,10 +16,12 @@ export const STATEMENTS = {
 export const PRODUCTION_PARTNER_NOTE =
   "Printing is arranged through production partners. Bhargavi Graphics coordinates your requirements, design support, proofing and delivery.";
 
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.wedobulkprinting.in").replace(/\/$/, "");
+
 export const SITE = {
   name: "Bhargavi Graphics",
   legalName: "Bhargavi Graphics",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.wedobulkprinting.in").replace(/\/$/, ""),
+  url: SITE_URL,
   description:
     "Custom printing and packaging in Hyderabad. Bulk orders, offset printing, cartons, labels, brochures and more. Request a quotation.",
   phone: process.env.NEXT_PUBLIC_PHONE || "+919441230700",
@@ -32,7 +34,7 @@ export const SITE = {
   areaServed: ["Hyderabad", "Telangana", "Andhra Pradesh"],
   hours: "Mon-Sat: 10:00 AM - 8:00 PM",
   mapLink: "https://www.google.com/maps?q=17.359108,78.536449",
-  portfolio: "https://rakeshuiux-designer.github.io/portfolio/graphic-design.html",
+  portfolio: `${SITE_URL}/portfolio`,
 };
 
 export const waLink = (product?: string) => {

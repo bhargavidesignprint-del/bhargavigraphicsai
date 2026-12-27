@@ -62,7 +62,6 @@ export default function PortfolioPage() {
           <div className="row" style={{ marginTop: 0 }}>
             <Link className="btn" href="/request-a-quote">Request a Quote</Link>
             <a className="btn g" href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
-            <a className="btn o" href={SITE.portfolio} target="_blank" rel="noopener noreferrer">More on Our Design Portfolio</a>
           </div>
         </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldGallery) }} />

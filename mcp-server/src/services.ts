@@ -342,7 +342,7 @@ export const SITE = {
   areaServed: ["Hyderabad", "Telangana", "Andhra Pradesh"],
   hours: "Mon-Sat: 10:00 AM - 8:00 PM",
   mapLink: "https://www.google.com/maps?q=17.359108,78.536449",
-  portfolio: "https://rakeshuiux-designer.github.io/portfolio/graphic-design.html",
+  portfolio: "https://www.wedobulkprinting.in/portfolio",
   url: "https://www.wedobulkprinting.in",
 };
 

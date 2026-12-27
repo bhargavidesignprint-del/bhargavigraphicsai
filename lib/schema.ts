@@ -79,7 +79,6 @@ export function businessNode() {
         availableLanguage: ["English", "Telugu", "Hindi"],
       },
     ],
-    sameAs: [SITE.portfolio],
     knowsAbout: ["Printing", "Packaging", "Graphic design", "Bulk printing", "Offset printing"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
