@@ -20,7 +20,7 @@ function ServiceCard({ p, level }: { p: Product; level: 2 | 3 | 4 }) {
         {image ? (
           <SiteImage
             src={image}
-            alt={`${p.name} sample`}
+            alt={p.imageAlt || `${p.name} sample`}
             loading="lazy"
             width={800}
             height={533}
@@ -38,8 +38,8 @@ function ServiceCard({ p, level }: { p: Product; level: 2 | 3 | 4 }) {
 }
 
 /**
- * Category-grouped service listing. Renders only the approved 18 services
- * across the six approved categories (pending slots are not listed).
+ * Category-grouped service listing. Renders the 20 approved services
+ * across the six approved categories (remaining pending slots are not listed).
  */
 export default function ServiceGroups({ categoryLevel = 3, serviceLevel = 4, limit }: Props) {
   const CategoryTitle = `h${categoryLevel}` as "h2" | "h3";

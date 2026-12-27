@@ -134,7 +134,7 @@ server.registerTool(
   "list_services",
   {
     title: "List Services",
-    description: "List all 18 printing and packaging services offered by Bhargavi Graphics, grouped into six categories.",
+    description: "List all 20 printing and packaging services offered by Bhargavi Graphics, grouped into six categories.",
     inputSchema: ListServicesInput.shape,
   },
   async () => {
@@ -323,7 +323,7 @@ server.registerTool(
               nextStep:
                 results.length > 0
                   ? "Ask the customer for quantity, size, material, finishing and delivery location, then call submit_enquiry."
-                  : "No exact match was found for that description. Call list_services to review all 18 services, or use submit_enquiry with 'Other (details in notes)'.",
+                  : "No exact match was found for that description. Call list_services to review all 20 services, or use submit_enquiry with 'Other (details in notes)'.",
             },
             null,
             2,

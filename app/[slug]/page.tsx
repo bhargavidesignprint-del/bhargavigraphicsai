@@ -144,7 +144,7 @@ export default async function Page({ params }: Props) {
             <div className="card media" key={src + idx}>
               <SiteImage
                 src={src}
-                alt={`${p.name} example ${idx + 1}`}
+                alt={idx === 0 && p.imageAlt ? p.imageAlt : `${p.name} example ${idx + 1}`}
                 loading={idx === 0 ? "eager" : "lazy"}
                 width={idx === 0 ? 800 : 1200}
                 height={idx === 0 ? 533 : 900}

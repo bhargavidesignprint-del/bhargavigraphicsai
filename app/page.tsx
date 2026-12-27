@@ -85,8 +85,8 @@ export default function Home() {
           </div>
           <div className="hero-media card">
             <SiteImage
-              src="/products/offset-printing-machine.jpg"
-              alt="Offset printing for bulk orders arranged by Bhargavi Graphics through production partners"
+              src="/products/flyers-pamphlets-1.jpg"
+              alt="Stack of printed promotional pamphlets, a sample of bulk print materials coordinated by Bhargavi Graphics through production partners"
               width={1200}
               height={800}
               priority

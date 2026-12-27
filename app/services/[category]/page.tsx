@@ -107,7 +107,7 @@ export default async function CategoryPage({ params }: Props) {
                   {image ? (
                     <SiteImage
                       src={image}
-                      alt={`${p.name} sample`}
+                      alt={p.imageAlt || `${p.name} sample`}
                       loading="lazy"
                       width={800}
                       height={533}
@@ -146,7 +146,7 @@ export default async function CategoryPage({ params }: Props) {
                     {image ? (
                       <SiteImage
                         src={image}
-                        alt={`${p.name} sample`}
+                        alt={p.imageAlt || `${p.name} sample`}
                         loading="lazy"
                         width={800}
                         height={533}

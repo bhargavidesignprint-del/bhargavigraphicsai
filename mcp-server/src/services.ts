@@ -4,8 +4,8 @@
  * the Next.js app and powers the standalone MCP server's AI discovery tools.
  * Keep both copies in sync (covered by scripts/test-catalogue.ts).
  *
- * Only the 18 existing services are listed. The 12 additional service slots
- * are pending owner confirmation and must not be added until approved.
+ * The 20 owner-approved services are listed. Ten additional service slots
+ * remain pending owner confirmation and must not be added until approved.
  */
 
 export type CategorySlug =
@@ -34,9 +34,9 @@ export const categories: Category[] = [
   {
     slug: "commercial-printing",
     name: "Commercial & Marketing Print",
-    short: "Brochures, catalogues, flyers and pamphlets for marketing and events.",
+    short: "Offset and digital printing, brochures, catalogues, flyers and pamphlets for marketing and events.",
     intro:
-      "Marketing and commercial print for businesses — brochures, catalogues, flyers and pamphlets printed to your specifications.",
+      "Commercial and marketing print for businesses — offset and digital printing, brochures, catalogues, flyers and pamphlets arranged to your specifications.",
   },
   {
     slug: "business-stationery",
@@ -86,6 +86,7 @@ export type Product = {
   intro: string;
   uses: string[];
   image?: string;
+  imageAlt?: string;
   gallery?: string[];
   moq?: string;
   turnaround?: string;
@@ -101,9 +102,11 @@ const P = (
   uses: string[],
   bestFor: string,
   galleryExtra: string[] = [],
+  imageOverride?: string,
+  imageAlt?: string,
 ): Product => {
-  const image = `/products/${slug}-1.jpg`;
-  return { slug, category, name, short, intro, uses, image, gallery: galleryExtra.length ? [image, ...galleryExtra] : [image], bestFor };
+  const image = imageOverride || `/products/${slug}-1.jpg`;
+  return { slug, category, name, short, intro, uses, image, imageAlt, gallery: galleryExtra.length ? [image, ...galleryExtra] : [image], bestFor };
 };
 
 export const products: Product[] = [
@@ -154,6 +157,30 @@ export const products: Product[] = [
     "High-quality flyers and pamphlets for promotions, offers, events, and business marketing.",
     ["Promotional flyers", "Pamphlets", "Event handouts", "Business marketing prints"],
     "Event promotions, sales offers, local marketing, awareness campaigns",
+  ),
+  P(
+    "offset-printing-hyderabad",
+    "commercial-printing",
+    "Offset Printing",
+    "Offset printing in Hyderabad for larger runs of brochures, catalogues, flyers and business materials.",
+    "Offset printing is often suitable for medium and larger quantities of brochures, catalogues, flyers and business stationery. Bhargavi Graphics coordinates each job through production partners. The right process depends on quantity, finished size, paper stock and GSM, colour requirements, finishing and delivery location; these details are confirmed in your quotation.",
+    ["Brochures and multi-page catalogues", "Flyers and pamphlets for campaigns", "Letterheads and business stationery", "Repeat print runs using approved artwork"],
+    "Businesses planning larger or repeat print runs where consistent reproduction and unit cost across the quantity matter",
+    [],
+    "/products/brochure-printing-1.jpg",
+    "Brochure design sample illustrating a commercial print product suitable for offset printing enquiries; the production method is confirmed per quotation.",
+  ),
+  P(
+    "digital-printing-hyderabad",
+    "commercial-printing",
+    "Digital Printing",
+    "Digital printing in Hyderabad for short runs, smaller batches and flexible business print requirements.",
+    "Digital printing can suit shorter runs, smaller batches and projects where flexible quantities or frequent artwork updates are useful. Bhargavi Graphics coordinates each job through production partners. Paper, size, colour, finishing, quantity and delivery are confirmed in your quotation.",
+    ["Short-run flyers and pamphlets", "Brochures and booklets in smaller batches", "Business cards and stationery", "Marketing materials that need frequent artwork updates"],
+    "Businesses that need smaller batches, flexible quantities or updated artwork without a plate setup",
+    [],
+    "/products/flyers-pamphlets-1.jpg",
+    "Bulk pamphlet design sample illustrating a short-run digital print product; the production method is confirmed per quotation.",
   ),
   P(
     "id-cards",
@@ -362,6 +389,8 @@ const RECOMMENDATION_RULES: { triggers: string[]; slugs: string[] }[] = [
   { triggers: ["label", "labels", "sticker", "stickers", "roll label", "roll labels", "die-cut sticker", "die-cut stickers"], slugs: ["labels-stickers-printing"] },
   { triggers: ["brochure", "brochures", "catalogue", "catalogues", "catalog", "catalogs", "booklet", "booklets"], slugs: ["brochure-printing"] },
   { triggers: ["flyer", "flyers", "pamphlet", "pamphlets", "handout", "handouts"], slugs: ["flyers-pamphlets"] },
+  { triggers: ["offset printing", "offset"], slugs: ["offset-printing-hyderabad"] },
+  { triggers: ["digital printing", "digital print"], slugs: ["digital-printing-hyderabad"] },
   { triggers: ["letterhead", "letterheads", "letter head", "letter heads"], slugs: ["letterhead-printing"] },
   { triggers: ["stationery"], slugs: ["letterhead-printing", "visiting-card-printing", "bill-books"] },
   { triggers: ["visiting card", "visiting cards", "business card", "business cards", "card", "cards"], slugs: ["visiting-card-printing"] },

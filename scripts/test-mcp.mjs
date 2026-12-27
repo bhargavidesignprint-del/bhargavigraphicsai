@@ -58,7 +58,7 @@ async function main() {
     console.log(`  ✓ tools/list exposes ${names.length} tools`);
 
     const listing = jsonContent(await client.callTool({ name: "list_services", arguments: {} }));
-    assert.equal(listing.count, 18);
+    assert.equal(listing.count, 20);
     assert.equal(listing.categories.length, 6);
     assert.equal(listing.serviceArea, "Andhra Pradesh and Telangana");
     assert.ok(listing.services.every((s) => s.category && s.categoryName && s.moq && s.turnaround && s.url));
@@ -66,7 +66,7 @@ async function main() {
     assert.deepEqual(listing.statements, STATEMENTS);
     assert.match(listing.productionNote, /production partners/);
     assertNoOldClaims(listing, "list_services");
-    console.log("  ✓ list_services returns the 18-service catalog in six categories with approved wording");
+    console.log("  ✓ list_services returns the 20-service catalog in six categories with approved wording");
 
     const details = jsonContent(
       await client.callTool({
@@ -100,6 +100,20 @@ async function main() {
     );
     assert.ok(recs.recommendedServices.some((s) => s.slug === "packaging-cardboard-bulk-printing"));
     assert.ok(!recs.recommendedServices.some((s) => s.slug === "visiting-card-printing"));
+    const offset = jsonContent(
+      await client.callTool({
+        name: "get_service_recommendations",
+        arguments: { useCase: "bulk offset printing for catalogues" },
+      }),
+    );
+    assert.ok(offset.recommendedServices.some((s) => s.slug === "offset-printing-hyderabad"));
+    const digital = jsonContent(
+      await client.callTool({
+        name: "get_service_recommendations",
+        arguments: { useCase: "digital printing for short run flyers" },
+      }),
+    );
+    assert.ok(digital.recommendedServices.some((s) => s.slug === "digital-printing-hyderabad"));
     const rigid = jsonContent(
       await client.callTool({
         name: "get_service_recommendations",

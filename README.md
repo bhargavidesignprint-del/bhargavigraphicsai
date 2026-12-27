@@ -16,7 +16,7 @@ This project is independent of TourSet/`tourism-app`. It must not share code, en
 | --- | --- |
 | **MCP endpoint** (`app/api/mcp/route.ts`, `lib/mcp.ts`) | Streamable HTTP, stateless, JSON responses. 7 tools + 3 resources for AI assistants: list services, details, recommendations, pricing guide, FAQs, contact info, and `submit_enquiry`. |
 | **Standalone MCP server** (`mcp-server/`) | Same catalog/tools for local stdio (Claude Desktop, MCP Inspector) and a local HTTP transport. Not deployed to Vercel. |
-| **Website** | 18 service landing pages with Product/Breadcrumb/FAQ JSON-LD, 6 SEO guides under `/blog`, homepage LocalBusiness JSON-LD, sitemap, robots, `llms.txt`, WhatsApp CTAs. |
+| **Website** | 20 service landing pages with Product/Breadcrumb/FAQ JSON-LD, 6 SEO guides under `/blog`, homepage LocalBusiness JSON-LD, sitemap, robots, `llms.txt`, WhatsApp CTAs. |
 | **Quote form** (`/request-a-quote`, `/api/quote`) | Validated bulk-printing enquiry form with file upload, honeypot, rate limiting, WhatsApp fallback, attribution (UTM/referrer/landing page/channel), and lead-quality scoring. |
 | **Admin dashboard** (`/admin`) | Basic Auth protected, dynamic, live KPIs, filters by quality/channel/status, and persisted conversion status + revenue updates. |
 | **Supabase** (`supabase/`) | Full schema for a new project and an additive-only migration for the existing `enquiries` table. `service_role` key used server-side only; RLS enabled; private `quotes` bucket. |

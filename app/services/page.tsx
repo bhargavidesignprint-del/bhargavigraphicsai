@@ -8,7 +8,7 @@ import ServiceGroups from "@/components/ServiceGroups";
 export const metadata: Metadata = {
   title: "Printing & Packaging Services in Hyderabad",
   description:
-    "Explore 18 printing and packaging services from Bhargavi Graphics in six categories for businesses in Hyderabad, Andhra Pradesh and Telangana. Request a quotation.",
+    "Explore 20 printing and packaging services from Bhargavi Graphics in six categories for businesses in Hyderabad, Andhra Pradesh and Telangana. Request a quotation.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: `Printing & Packaging Services in Hyderabad | ${SITE.name}`,

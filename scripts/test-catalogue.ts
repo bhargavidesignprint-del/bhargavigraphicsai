@@ -30,7 +30,7 @@ const EXPECTED_STATEMENTS = {
 };
 const EXPECTED_CATEGORIES: [string, string, number][] = [
   ["packaging-labels", "Packaging & Labels", 4],
-  ["commercial-printing", "Commercial & Marketing Print", 2],
+  ["commercial-printing", "Commercial & Marketing Print", 4],
   ["business-stationery", "Business Stationery & Cards", 4],
   ["healthcare-printing", "Healthcare & Institutional Printing", 1],
   ["signage-displays", "Signage & Displays", 2],
@@ -42,6 +42,8 @@ const EXPECTED_SLUGS = [
   "cloth-printing",
   "brochure-printing",
   "flyers-pamphlets",
+  "offset-printing-hyderabad",
+  "digital-printing-hyderabad",
   "id-cards",
   "bill-books",
   "letterhead-printing",
@@ -85,10 +87,10 @@ test("six approved categories with expected names and service counts", () => {
   }
 });
 
-test("exactly the 18 existing services are published, with unique slugs and valid categories", () => {
-  assert.equal(products.length, 18);
+test("exactly the 20 approved services are published, with unique slugs and valid categories", () => {
+  assert.equal(products.length, 20);
   assert.deepEqual(products.map((p) => p.slug), EXPECTED_SLUGS);
-  assert.equal(new Set(products.map((p) => p.slug)).size, 18);
+  assert.equal(new Set(products.map((p) => p.slug)).size, 20);
   const categorySlugs = new Set(categories.map((c) => c.slug));
   for (const p of products) {
     assert.ok(categorySlugs.has(p.category), `${p.slug} has valid category`);
@@ -98,7 +100,7 @@ test("exactly the 18 existing services are published, with unique slugs and vali
   }
 });
 
-test("12 pending service slots are not published", () => {
+test("10 remaining service slots are not published", () => {
   const combined = [
     ...products.map((p) => p.name),
     ...products.map((p) => p.slug),
@@ -147,7 +149,8 @@ test("all service and gallery images exist on disk (no broken galleries)", () =>
     assert.ok(gallery.length >= 1, `${p.slug} has at least one gallery image`);
     assert.ok(gallery.length <= 3, `${p.slug} has at most three gallery images`);
     assert.equal(new Set(gallery).size, gallery.length, `${p.slug} gallery has no duplicates`);
-    assert.equal(gallery[0], `/products/${p.slug}-1.jpg`, `${p.slug} primary image`);
+    assert.ok(p.image, `${p.slug} has a primary image`);
+    assert.equal(gallery[0], p.image, `${p.slug} primary image matches its configured image`);
     for (const src of gallery) {
       const file = path.join(ROOT, "public", src.replace(/^\//, ""));
       assert.ok(fs.existsSync(file), `missing image for ${p.slug}: ${src}`);
@@ -210,6 +213,8 @@ test("recommendations use whole-word matching and return nothing for unknown use
   const jute = recommendServices("printed jute carry bags").map((p) => p.slug);
   assert.equal(jute[0], "jute-carry-bags-printing");
 
+  assert.ok(recommendServices("bulk offset printing for catalogues").some((p) => p.slug === "offset-printing-hyderabad"));
+  assert.ok(recommendServices("digital printing for short run flyers").some((p) => p.slug === "digital-printing-hyderabad"));
   assert.deepEqual(recommendServices(""), []);
   assert.deepEqual(recommendServices("quantum flux capacitor"), []);
 });
@@ -233,6 +238,8 @@ test("standalone MCP mirror stays in sync with the website catalogue", () => {
     assert.deepEqual(m!.uses, p.uses);
     assert.equal(m!.bestFor, p.bestFor);
     assert.deepEqual(m!.gallery, p.gallery);
+    assert.equal(m!.image, p.image);
+    assert.equal(m!.imageAlt, p.imageAlt);
     assert.equal(m!.moq, undefined);
     assert.equal(m!.turnaround, undefined);
   }
@@ -292,7 +299,7 @@ test("no outdated MOQ, turnaround or service-area claims remain in public copy o
   }
 });
 
-test("llms.txt lists the 18 services and six category hubs with approved wording", () => {
+test("llms.txt lists the 20 services and six category hubs with approved wording", () => {
   const llms = fs.readFileSync(path.join(ROOT, "public", "llms.txt"), "utf8");
   for (const statement of Object.values(STATEMENTS)) {
     assert.ok(llms.includes(statement), `llms.txt should include: ${statement}`);
