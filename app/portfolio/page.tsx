@@ -20,9 +20,11 @@ export const metadata: Metadata = {
 };
 
 export default function PortfolioPage() {
-  const items = portfolio as { src: string; category: string; width: number; height: number }[];
-  // ImageGallery is itself a WebPage/CollectionPage subtype. numberOfItems is
-  // not a schema.org property on ImageGallery, so the image list carries the count.
+  type PortfolioItem = { src: string; category: string; width: number; height: number; alt?: string };
+  const allItems = portfolio as PortfolioItem[];
+  // Keep 1x1 placeholder entries in the source data, but do not publish blank assets
+  // in the visible gallery or ImageGallery structured data until real images are supplied.
+  const items = allItems.filter((item) => item.width > 1 && item.height > 1 && Boolean(item.alt?.trim()));
   const ldGallery = {
     "@context": "https://schema.org",
     "@type": "ImageGallery",
@@ -37,7 +39,7 @@ export default function PortfolioPage() {
       contentUrl: `${SITE.url}${it.src}`,
       width: it.width,
       height: it.height,
-      caption: `${CATEGORY_LABELS[it.category] || it.category} work — ${SITE.name}`,
+      caption: it.alt,
       creator: { "@id": BUSINESS_ID },
       copyrightHolder: { "@id": BUSINESS_ID },
     })),
