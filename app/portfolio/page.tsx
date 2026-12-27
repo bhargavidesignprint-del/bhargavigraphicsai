@@ -24,7 +24,10 @@ export default function PortfolioPage() {
   const allItems = portfolio as PortfolioItem[];
   // Keep 1x1 placeholder entries in the source data, but do not publish blank assets
   // in the visible gallery or ImageGallery structured data until real images are supplied.
-  const items = allItems.filter((item) => item.width > 1 && item.height > 1 && Boolean(item.alt?.trim()));
+  const items = allItems.filter(
+    (item): item is PortfolioItem & { alt: string } =>
+      item.width > 1 && item.height > 1 && Boolean(item.alt?.trim()),
+  );
   const ldGallery = {
     "@context": "https://schema.org",
     "@type": "ImageGallery",
