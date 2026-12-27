@@ -3,10 +3,32 @@ import type { Metadata } from "next";
 import { SITE, PRODUCTION_PARTNER_NOTE, waLink } from "@/lib/config";
 import { BUSINESS_ID, WEBSITE_ID } from "@/lib/schema";
 
+const contactDescription = `Contact ${SITE.name} in Hyderabad for printing, packaging and design enquiries. Call, WhatsApp or email us. Serving Andhra Pradesh and Telangana.`;
+
 export const metadata: Metadata = {
   title: "Contact Us",
   description: `Contact ${SITE.name} in Hyderabad for printing and packaging enquiries - phone, WhatsApp, email and business hours. Serving Andhra Pradesh and Telangana.`,
   alternates: { canonical: "/contact" },
+  openGraph: {
+    siteName: SITE.name,
+    type: "website",
+    locale: "en_IN",
+    title: `Contact ${SITE.name} | Printing & Packaging in Hyderabad`,
+    description: contactDescription,
+    url: `${SITE.url}/contact`,
+    images: [{
+      url: "/og-default.jpg",
+      width: 1200,
+      height: 630,
+      alt: "Contact Bhargavi Graphics in Hyderabad for printing and packaging enquiries",
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Contact ${SITE.name} | Printing & Packaging in Hyderabad`,
+    description: contactDescription,
+    images: ["/og-default.jpg"],
+  },
 };
 
 export default function ContactPage() {
