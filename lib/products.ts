@@ -5,8 +5,8 @@ export { categories };
 export type { CategorySlug };
 
 /**
- * Service catalogue — the 18 existing services only.
- * The 12 additional service slots are pending owner confirmation and must not
+ * Service catalogue — 20 owner-approved services.
+ * Ten additional service slots remain pending owner confirmation and must not
  * be added here or published until approved.
  *
  * MOQ and turnaround are NOT universal: owner-approved general statements are
@@ -21,6 +21,7 @@ export type Product = {
   intro: string;
   uses: string[];
   image?: string;
+  imageAlt?: string;
   gallery?: string[];
   /** Confirmed per-service override only; otherwise the approved general statement is used. */
   moq?: string;
@@ -38,8 +39,10 @@ const P = (
   uses: string[],
   bestFor?: string,
   galleryExtra: string[] = [],
+  imageOverride?: string,
+  imageAlt?: string,
 ): Product => {
-  const image = `/products/${slug}-1.jpg`;
+  const image = imageOverride || `/products/${slug}-1.jpg`;
   return {
     slug,
     category,
@@ -48,6 +51,7 @@ const P = (
     intro,
     uses,
     image,
+    imageAlt,
     gallery: galleryExtra.length ? [image, ...galleryExtra] : [image],
     bestFor,
   };
@@ -101,6 +105,30 @@ export const products: Product[] = [
     "High-quality flyers and pamphlets for promotions, offers, events, and business marketing.",
     ["Promotional flyers", "Pamphlets", "Event handouts", "Business marketing prints"],
     "Event promotions, sales offers, local marketing, awareness campaigns",
+  ),
+  P(
+    "offset-printing-hyderabad",
+    "commercial-printing",
+    "Offset Printing",
+    "Offset printing in Hyderabad for larger runs of brochures, catalogues, flyers and business materials.",
+    "Offset printing is often suitable for medium and larger quantities of brochures, catalogues, flyers and business stationery. Bhargavi Graphics coordinates each job through production partners. The right process depends on quantity, finished size, paper stock and GSM, colour requirements, finishing and delivery location; these details are confirmed in your quotation.",
+    ["Brochures and multi-page catalogues", "Flyers and pamphlets for campaigns", "Letterheads and business stationery", "Repeat print runs using approved artwork"],
+    "Businesses planning larger or repeat print runs where consistent reproduction and unit cost across the quantity matter",
+    [],
+    "/products/brochure-printing-1.jpg",
+    "Brochure design sample illustrating a commercial print product suitable for offset printing enquiries; the production method is confirmed per quotation.",
+  ),
+  P(
+    "digital-printing-hyderabad",
+    "commercial-printing",
+    "Digital Printing",
+    "Digital printing in Hyderabad for short runs, smaller batches and flexible business print requirements.",
+    "Digital printing can suit shorter runs, smaller batches and projects where flexible quantities or frequent artwork updates are useful. Bhargavi Graphics coordinates each job through production partners. Paper, size, colour, finishing, quantity and delivery are confirmed in your quotation.",
+    ["Short-run flyers and pamphlets", "Brochures and booklets in smaller batches", "Business cards and stationery", "Marketing materials that need frequent artwork updates"],
+    "Businesses that need smaller batches, flexible quantities or updated artwork without a plate setup",
+    [],
+    "/products/flyers-pamphlets-1.jpg",
+    "Bulk pamphlet design sample illustrating a short-run digital print product; the production method is confirmed per quotation.",
   ),
   P(
     "id-cards",
@@ -304,8 +332,10 @@ const RELATED: Record<string, string[]> = {
   "packaging-cardboard-bulk-printing": ["flute-board-printing", "pouches-printing", "labels-stickers-printing"],
   "flute-board-printing": ["packaging-cardboard-bulk-printing", "hoarding-stalls-standees", "labels-stickers-printing"],
   "cloth-printing": ["screen-printing", "gift-items-printing", "jute-carry-bags-printing"],
-  "brochure-printing": ["flyers-pamphlets", "visiting-card-printing", "letterhead-printing"],
-  "flyers-pamphlets": ["brochure-printing", "flex-vinyl-printing", "visiting-card-printing"],
+  "brochure-printing": ["offset-printing-hyderabad", "flyers-pamphlets", "digital-printing-hyderabad"],
+  "flyers-pamphlets": ["digital-printing-hyderabad", "offset-printing-hyderabad", "brochure-printing"],
+  "offset-printing-hyderabad": ["brochure-printing", "flyers-pamphlets", "letterhead-printing"],
+  "digital-printing-hyderabad": ["flyers-pamphlets", "brochure-printing", "visiting-card-printing"],
   "id-cards": ["letterhead-printing", "bill-books", "visiting-card-printing"],
   "bill-books": ["letterhead-printing", "visiting-card-printing", "id-cards"],
   "letterhead-printing": ["visiting-card-printing", "bill-books", "brochure-printing"],
@@ -370,6 +400,8 @@ const RECOMMENDATION_RULES: { triggers: string[]; slugs: string[] }[] = [
     triggers: ["flyer", "flyers", "pamphlet", "pamphlets", "handout", "handouts"],
     slugs: ["flyers-pamphlets"],
   },
+  { triggers: ["offset printing", "offset"], slugs: ["offset-printing-hyderabad"] },
+  { triggers: ["digital printing", "digital print"], slugs: ["digital-printing-hyderabad"] },
   {
     triggers: ["letterhead", "letterheads", "letter head", "letter heads"],
     slugs: ["letterhead-printing"],

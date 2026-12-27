@@ -40,12 +40,12 @@ export const categories: Category[] = [
   {
     slug: "commercial-printing",
     name: "Commercial & Marketing Print",
-    short: "Brochures, catalogues, flyers and pamphlets for marketing and events.",
+    short: "Offset and digital printing, brochures, catalogues, flyers and pamphlets for marketing and events.",
     intro:
-      "Marketing and commercial print for businesses — brochures, catalogues, flyers and pamphlets printed to your specifications.",
-    metaTitle: "Brochure, Catalogue & Flyer Printing in Hyderabad",
+      "Commercial and marketing print for businesses — offset and digital printing, brochures, catalogues, flyers and pamphlets arranged to your specifications.",
+    metaTitle: "Offset, Digital & Commercial Printing in Hyderabad",
     metaDescription:
-      "Brochures, catalogues, flyers and pamphlets printed for businesses in Hyderabad, Andhra Pradesh and Telangana. Request a quotation.",
+      "Offset and digital printing for brochures, catalogues, flyers, pamphlets and business materials in Hyderabad, Andhra Pradesh and Telangana. Request a quotation.",
   },
   {
     slug: "business-stationery",
