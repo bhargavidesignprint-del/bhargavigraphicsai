@@ -89,7 +89,7 @@ export function registerBhargaviTools(server: McpServer): McpServer {
     {
       title: "List Services",
       description:
-        "List all 18 printing and packaging services offered by Bhargavi Graphics, grouped into six categories. MOQ, pricing and timelines are confirmed per quotation.",
+        "List all 20 printing and packaging services offered by Bhargavi Graphics, grouped into six categories. MOQ, pricing and timelines are confirmed per quotation.",
       inputSchema: ListServicesInput.shape,
     },
     async () => {
@@ -292,7 +292,7 @@ export function registerBhargaviTools(server: McpServer): McpServer {
                 nextStep:
                   recommended.length > 0
                     ? "Ask the customer for quantity, size, material, finishing and delivery location, then call submit_enquiry."
-                    : "No exact match was found for that description. Call list_services to review all 18 services, or use submit_enquiry with 'Other (details in notes)'.",
+                    : "No exact match was found for that description. Call list_services to review all 20 services, or use submit_enquiry with 'Other (details in notes)'.",
               },
               null,
               2,
