@@ -35,7 +35,7 @@ vercel env add NOTIFY_EMAIL --environment production
 
 ## 2. Supabase test enquiry (after Production config is ready and approved)
 
-Existing project `bhargavigraphics-ai` (ref `dyxnxxnfcknhjicrybby`), `enquiries` table and private `quotes` bucket. **No schema or permission changes.**
+Existing project `bhargavigraphicsai` (ref `vbshcmsvkmarksjfmwxt`), `enquiries` table and private `quotes` bucket. **No schema or permission changes.**
 
 1. Submit one clearly marked test enquiry through the deployed form: name `PRODUCTION TEST - delete me`, test mobile/email, a product, quantity 1, location Hyderabad.
 2. Verify: the row exists in `enquiries`, it appears in `/admin`, and - if email notification is enabled - the alert reaches `bhargavi.design.print@gmail.com`.

@@ -163,7 +163,7 @@ See `README.md` for the full script list and `docs/DEPLOYMENT.md` for the Vercel
 ## Deployment & Rollout Order
 
 1. **Choose Supabase project** (new dedicated recommended; existing project = additive migration with approval) and apply SQL — `docs/SUPABASE_SETUP.md`.
-2. **Approve deployment**, then create a **new** Vercel project under the personal account (not TourSet) from `rakeshuiux-designer/bhargavigraphicsai`; set env vars; deploy to its `.vercel.app` URL — `docs/DEPLOYMENT.md`.
+2. **Approve deployment**, then create a **new** Vercel project under the personal account (not TourSet) from `bhargavidesignprint-del/bhargavigraphicsai`; set env vars; deploy to its `.vercel.app` URL — `docs/DEPLOYMENT.md`.
 3. **Verify** the preview deployment: site, `/admin` auth + persistence, quote submission, `/api/mcp`, headers, `llms.txt`, sitemap.
 4. **Approve and perform domain cutover** for `www.wedobulkprinting.in`, then re-verify; rollback is re-pointing DNS to the previous deployment.
 5. **Connect ChatGPT** as a custom MCP connector — `docs/CHATGPT_MCP_SETUP.md`. Directory listing is a separate, optional review process.

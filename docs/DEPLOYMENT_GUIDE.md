@@ -12,11 +12,11 @@ No guaranteed ChatGPT recommendations, Google rankings or enquiry volumes are pr
 
 | Item | Value |
 | --- | --- |
-| Vercel project | `rakeshleadux-3905s-projects/bhargavigraphicsai` (`prj_5lD6ShkLBHfuzNQQ8bX0nXSv66He`, team `team_Oa9xG0TujymU1v1oQryElRt9`) |
+| Vercel project | `bhargavidesignprint-4084/bhargavigraphicsai` (`prj_5lD6ShkLBHfuzNQQ8bX0nXSv66He`, team `team_cb9txaKYZFnHirnR5dpeuZkR`) |
 | Preview deployment | `dpl_GRCcmWKz8o6Yf8D8PfPwn8UMoyMt` — target **preview**, state **READY** |
-| Preview URL | `https://bhargavigraphicsai-gv7ln6qvl-rakeshleadux-3905s-projects.vercel.app` |
+| Preview URL | `https://bhargavigraphicsai-gv7ln6qvl-bhargavidesignprint-4084.vercel.app` |
 | Preview access | Protected by Vercel Authentication (SSO). A raw request returns `302` to Vercel SSO. |
-| Supabase project | `bhargavigraphics-ai` — `https://dyxnxxnfcknhjicrybby.supabase.co` |
+| Supabase project | `bhargavigraphicsai` — `https://vbshcmsvkmarksjfmwxt.supabase.co` |
 | Database state | `public.enquiries` **0 rows**; private `quotes` bucket **0 objects** |
 | Production deployment | Pre-existing `dpl_FLGR3eSNjfVxNUkLmAy2DGWrAqJD` (target production), untouched |
 | Production env vars | **None** |
@@ -66,7 +66,7 @@ Preview note: because Preview requires Vercel SSO, every route above is reachabl
 
 ## 4. Repository and uncommitted changes
 
-- Repository: `https://github.com/rakeshuiux-designer/bhargavigraphicsai`
+- Repository: `https://github.com/bhargavidesignprint-del/bhargavigraphicsai`
 - Branch: `main` @ `f0cf217` (initial commit). No agent commits or pushes have been made.
 - Vercel uploads exclude `.git`, `.vercel`, `.env*`, `node_modules`, `.next`, build caches and `mcp-server/{node_modules,dist}` via `.vercelignore`.
 
@@ -92,9 +92,9 @@ No regressions found in review; `npm run typecheck`, 11 enquiry tests, MCP stdio
 
 ### 5.1 Current project
 
-- Name: `bhargavigraphics-ai`
-- Ref: `dyxnxxnfcknhjicrybby`
-- URL: `https://dyxnxxnfcknhjicrybby.supabase.co`
+- Name: `bhargavigraphicsai`
+- Ref: `vbshcmsvkmarksjfmwxt`
+- URL: `https://vbshcmsvkmarksjfmwxt.supabase.co`
 - Applied: `supabase/schema.sql` (28-column `enquiries` table, 4 indexes + primary key, CHECK constraints, RLS enabled with **zero** policies, private `quotes` bucket, `anon`/`authenticated` revoked, `service_role` CRUD granted).
 - Verified: anonymous REST/Storage access rejected; `service_role` can `SELECT`/`INSERT`/`UPDATE`/`DELETE`; bucket private; 0 rows / 0 objects.
 
@@ -145,7 +145,7 @@ Storage access is separate and unaffected. This is a database privilege change, 
 
 ### 6.1 Project
 
-- Linked project: `.vercel/project.json` → `prj_5lD6ShkLBHfuzNQQ8bX0nXSv66He`, org `team_Oa9xG0TujymU1v1oQryElRt9` (personal Hobby team `rakeshleadux-3905s-projects`).
+- Linked project: `.vercel/project.json` → `prj_5lD6ShkLBHfuzNQQ8bX0nXSv66He`, org `team_cb9txaKYZFnHirnR5dpeuZkR` (personal Hobby team `bhargavidesignprint-4084`).
 - Framework: Next.js. Root: repository root. Runtime: Node.js.
 - `.vercelignore` governs local CLI uploads; Git-based deployments use `.gitignore`.
 
@@ -171,7 +171,7 @@ Set these **only** after approval, scoped to Production (add Preview too only if
 
 | Variable | Required | Value / notes |
 | --- | --- | --- |
-| `SUPABASE_URL` | yes | `https://dyxnxxnfcknhjicrybby.supabase.co` (if this project is final) |
+| `SUPABASE_URL` | yes | `https://vbshcmsvkmarksjfmwxt.supabase.co` (if this project is final) |
 | `SUPABASE_SERVICE_KEY` | yes | Secret key — treat as password |
 | `ADMIN_USER` | yes | e.g. `admin` |
 | `ADMIN_PASSWORD` | yes | New long random password generated for Production (do not reuse the Preview one) |
@@ -224,7 +224,7 @@ Use `C:\Users\User\AppData\Roaming\npm\vercel.cmd`; the `.ps1` shim is blocked i
 ### 7.2 Preview credentials
 
 - Stored locally (git-ignored) in `C:\Users\User\Documents\Default Project\bhargavigraphicsai\.env.local` as `ADMIN_USER` and `ADMIN_PASSWORD`, matching the Preview env vars. **Never commit or paste these values.**
-- To open `/admin`: in a browser signed in to Vercel as `rakeshleadux-3905`, visit the Preview URL `/admin`, complete Vercel SSO if prompted, then enter the Basic Auth username/password.
+- To open `/admin`: in a browser signed in to Vercel as `bhargavidesignprint-4084`, visit the Preview URL `/admin`, complete Vercel SSO if prompted, then enter the Basic Auth username/password.
 
 ### 7.3 Generate or rotate the admin password
 
@@ -244,7 +244,7 @@ node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))"
 ### 8.1 Endpoint
 
 - Production (intended, after go-live): `https://www.wedobulkprinting.in/api/mcp`
-- Preview (protected by Vercel SSO): `https://bhargavigraphicsai-gv7ln6qvl-rakeshleadux-3905s-projects.vercel.app/api/mcp`
+- Preview (protected by Vercel SSO): `https://bhargavigraphicsai-gv7ln6qvl-bhargavidesignprint-4084.vercel.app/api/mcp`
 - Transport: Streamable HTTP, stateless, JSON responses (`enableJsonResponse: true`), `maxDuration = 60`.
 - Methods: `POST` only (plus `OPTIONS` CORS preflight). `GET`/`DELETE` → `405`.
 - No MCP-level auth by design (read-mostly catalog + enquiry submission); rate limited 60 req/min/IP; Zod validation; enquiry pipeline validation + honeypot.
@@ -381,7 +381,7 @@ Nothing below has been changed in this phase. Items that can interrupt the Previ
 
 - [ ] Written approval to commit/push local changes to GitHub `main` (pushing `main` may auto-deploy Production).
 - [ ] Written approval to add Production env vars and create a Production deployment.
-- [ ] Confirm final Supabase project (`bhargavigraphics-ai` or another approved one) and decide historical enquiry handling (old dashboard vs export; no migration without approval).
+- [ ] Confirm final Supabase project (`bhargavigraphicsai` or another approved one) and decide historical enquiry handling (old dashboard vs export; no migration without approval).
 - [ ] Decide optional extras: Resend email (and domain verification), GA4 measurement ID, least-privilege revoke SQL.
 - [ ] Generate a new Production `ADMIN_PASSWORD`; store in password manager; confirm who has access.
 - [ ] Written approval for DNS/domain cutover at the chosen maintenance window; confirm rollback owner and previous hosting details.
@@ -470,7 +470,7 @@ $vercel = "C:\Users\User\AppData\Roaming\npm\vercel.cmd"
 & $vercel inspect dpl_GRCcmWKz8o6Yf8D8PfPwn8UMoyMt
 
 # Query the protected Preview (curl options go after --)
-$base = "https://bhargavigraphicsai-gv7ln6qvl-rakeshleadux-3905s-projects.vercel.app"
+$base = "https://bhargavigraphicsai-gv7ln6qvl-bhargavidesignprint-4084.vercel.app"
 & $vercel curl "$base/robots.txt" -- --silent
 
 # MCP initialize against Preview (write JSON payload to a temp file to avoid PowerShell quoting issues)

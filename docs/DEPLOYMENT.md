@@ -1,11 +1,11 @@
 # Deployment (new Vercel project, independent of TourSet)
 
 Target: a **new** Vercel project owned by the personal account, deploying from
-`https://github.com/rakeshuiux-designer/bhargavigraphicsai`.
+`https://github.com/bhargavidesignprint-del/bhargavigraphicsai`.
 
 - Do **not** reuse the TourSet Vercel project/org, its `.vercel` folder, env vars, or domain.
 - Do **not** change DNS for `www.wedobulkprinting.in` until the new deployment is verified on its own URL **and** the switch is explicitly approved.
-- Do **not** touch the existing `rakeshuiux-designer/bhargavigraphics` repo or the live site.
+- Do **not** touch the existing `bhargavidesignprint-del/bhargavigraphics` repo or the live site.
 
 ## 0. Pre-flight checklist
 
@@ -54,7 +54,7 @@ Security notes:
 ### Option A — Vercel dashboard (recommended)
 
 1. Sign in at <https://vercel.com> with the personal account (not the TourSet team).
-2. **Add New… → Project → Import Git Repository** → `rakeshuiux-designer/bhargavigraphicsai`.
+2. **Add New… → Project → Import Git Repository** → `bhargavidesignprint-del/bhargavigraphicsai`.
 3. Project name: `bhargavigraphicsai` (or similar). Framework preset: **Next.js**. Root directory: `./`. Build command `next build`, install command `npm install` (defaults).
 4. Add the environment variables above before the first deploy.
 5. Deploy.

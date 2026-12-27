@@ -2,7 +2,7 @@
 
 This project stores enquiries in a Supabase table `enquiries` and uploaded artwork in a **private** storage bucket `quotes`. All database and storage access happens **server-side only** with the `service_role` key. The browser never receives that key.
 
-> **Current status (December 2026):** the new dedicated project `bhargavigraphics-ai` has `supabase/schema.sql` applied and is used by the **Preview** deployment only. The existing Bhargavi production database has **not** been touched. Applying Option B (or any SQL to the existing production database) needs explicit approval first.
+> **Current status (December 2026):** the new dedicated project `bhargavigraphicsai` has `supabase/schema.sql` applied and is used by the **Preview** deployment only. The existing Bhargavi production database has **not** been touched. Applying Option B (or any SQL to the existing production database) needs explicit approval first.
 >
 > TourSet's Supabase project must not be used or touched.
 

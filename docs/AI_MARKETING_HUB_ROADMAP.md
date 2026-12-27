@@ -6,7 +6,7 @@ Status: architecture and implementation plan. No production services, databases,
 
 The central repository already exists:
 
-- Repository: https://github.com/rakeshuiux-designer/bhargavigraphicsai
+- Repository: https://github.com/bhargavidesignprint-del/bhargavigraphicsai
 - Default branch: main
 - Stack: Next.js App Router + TypeScript
 - Existing capabilities documented in README.md: 18 service landing pages, 6 SEO guides, sitemap/robots/llms.txt, quote form, enquiry pipeline, admin dashboard, Supabase integration, and stateless MCP endpoint.
@@ -125,7 +125,7 @@ Use permitted public sources, official APIs, company websites, and properly lice
 
 ## 7. Immediate next actions
 
-1. Confirm or create a new Vercel project linked to rakeshuiux-designer/bhargavigraphicsai (not TourSet).
+1. Confirm or create a new Vercel project linked to bhargavidesignprint-del/bhargavigraphicsai (not TourSet).
 2. Use a dedicated Supabase project for preview isolation.
 3. Deploy to the Vercel preview URL only.
 4. Run the deployment smoke-test checklist in docs/DEPLOYMENT.md.

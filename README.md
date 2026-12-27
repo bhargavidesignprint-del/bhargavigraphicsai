@@ -3,7 +3,7 @@
 Next.js (App Router) website plus a Model Context Protocol (MCP) endpoint for **Bhargavi Graphics**, Hyderabad — built to make the business easier for AI assistants and search engines to discover, and to capture and track genuine bulk-printing enquiries.
 
 - Production MCP endpoint: `POST https://www.wedobulkprinting.in/api/mcp` (Streamable HTTP, stateless)
-- Repository: `https://github.com/rakeshuiux-designer/bhargavigraphicsai`
+- Repository: `https://github.com/bhargavidesignprint-del/bhargavigraphicsai`
 - Live site: `https://www.wedobulkprinting.in`
 
 This project is independent of TourSet/`tourism-app`. It must not share code, env vars, Supabase projects, or Vercel projects with TourSet.
