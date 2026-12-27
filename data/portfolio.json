@@ -3,31 +3,36 @@
         "src":  "/portfolio/ads/ads-01.jpg",
         "category":  "ads",
         "width":  2577,
-        "height":  1587
+        "height":  1587,
+        "alt":  "Beyond Pinks promotional design highlighting free mentoring sessions, goal setting and personal development support for women."
     },
     {
         "src":  "/portfolio/ads/ads-02.jpg",
         "category":  "ads",
         "width":  1984,
-        "height":  1595
+        "height":  1595,
+        "alt":  "ACE Workshop event poster promoting Gallup strengths and career success training by NeoStrategy in Hyderabad."
     },
     {
         "src":  "/portfolio/ads/ads-03.jpg",
         "category":  "ads",
         "width":  1501,
-        "height":  801
+        "height":  801,
+        "alt":  "Golf tournament and 40th birthday invitation featuring a golf course view and green golf cup emblem."
     },
     {
         "src":  "/portfolio/ads/ads-04.jpg",
         "category":  "ads",
         "width":  1014,
-        "height":  676
+        "height":  676,
+        "alt":  "Kamini Hospitals Doctors' Day advertisement listing medical departments and honouring healthcare professionals."
     },
     {
         "src":  "/portfolio/ads/ads-05.jpg",
         "category":  "ads",
         "width":  714,
-        "height":  782
+        "height":  782,
+        "alt":  "Kamini Hospitals World Heart Day awareness advertisement with heart illustrations and cardiovascular health information."
     },
     {
         "src":  "/portfolio/ads/ads-06.jpg",
@@ -39,7 +44,8 @@
         "src":  "/portfolio/ads/ads-07.jpg",
         "category":  "ads",
         "width":  1528,
-        "height":  1920
+        "height":  1920,
+        "alt":  "Beyond Pinks promotional poster describing mentoring, leadership development and career support for women."
     },
     {
         "src":  "/portfolio/ads/ads-08.jpg",
@@ -63,7 +69,8 @@
         "src":  "/portfolio/ads/ads-11.jpg",
         "category":  "ads",
         "width":  2204,
-        "height":  2343
+        "height":  2343,
+        "alt":  "Beyond Pinks life goals promotional poster with an illustrated woman standing beside a mountain."
     },
     {
         "src":  "/portfolio/ads/ads-12.jpg",
@@ -75,13 +82,15 @@
         "src":  "/portfolio/ads/ads-13.jpg",
         "category":  "ads",
         "width":  1023,
-        "height":  1012
+        "height":  1012,
+        "alt":  "Inform8 Communications launch promotion showing its website and medical communication services."
     },
     {
         "src":  "/portfolio/branding/branding-01.jpg",
         "category":  "branding",
         "width":  893,
-        "height":  600
+        "height":  600,
+        "alt":  "Street-side hospital billboard design announcing intraoperative radiation therapy and breast cancer surgery services."
     },
     {
         "src":  "/portfolio/branding/branding-02.jpg",
@@ -105,25 +114,29 @@
         "src":  "/portfolio/branding/branding-05.jpg",
         "category":  "branding",
         "width":  894,
-        "height":  405
+        "height":  405,
+        "alt":  "Outdoor billboard mockup for a hospital announcement about intraoperative radiation therapy and breast cancer surgery."
     },
     {
         "src":  "/portfolio/branding/branding-06.jpg",
         "category":  "branding",
         "width":  1600,
-        "height":  1200
+        "height":  1200,
+        "alt":  "Auto-rickshaw rear advertising design promoting Sri Medha Junior College in Hyderabad."
     },
     {
         "src":  "/portfolio/branding/branding-07.jpg",
         "category":  "branding",
         "width":  733,
-        "height":  865
+        "height":  865,
+        "alt":  "Enviro Blue DEF 10-litre diesel exhaust fluid container label and product packaging design."
     },
     {
         "src":  "/portfolio/branding/branding-08.jpg",
         "category":  "branding",
         "width":  1000,
-        "height":  1000
+        "height":  1000,
+        "alt":  "Malaxmi Logistics Park property brochure mockup featuring industrial and residential development photographs."
     },
     {
         "src":  "/portfolio/branding/branding-09.jpg",
@@ -135,13 +148,15 @@
         "src":  "/portfolio/branding/branding-10.jpg",
         "category":  "branding",
         "width":  1000,
-        "height":  700
+        "height":  700,
+        "alt":  "ItsPay business card design featuring instant credit card cash transfer messaging and a QR code."
     },
     {
         "src":  "/portfolio/branding/branding-11.jpg",
         "category":  "branding",
         "width":  500,
-        "height":  500
+        "height":  500,
+        "alt":  "Branded January 2024 desk calendar mockup with an interior design photograph and orange accents."
     },
     {
         "src":  "/portfolio/branding/branding-12.jpg",
@@ -171,49 +186,57 @@
         "src":  "/portfolio/brochure/brochure-04.jpg",
         "category":  "brochure",
         "width":  1403,
-        "height":  992
+        "height":  992,
+        "alt":  "Raptor driver recruitment brochure explaining driver benefits, real-time tracking and vehicle subscription plans."
     },
     {
         "src":  "/portfolio/brochure/brochure-05.jpg",
         "category":  "brochure",
         "width":  1530,
-        "height":  990
+        "height":  990,
+        "alt":  "VS AgriTech foldout product brochure for VS Energy agricultural products with Telugu copy and farm imagery."
     },
     {
         "src":  "/portfolio/brochure/brochure-06.jpg",
         "category":  "brochure",
         "width":  825,
-        "height":  1275
+        "height":  1275,
+        "alt":  "Sri Ram IIT-JEE and NEET Academy crash course admissions poster for the 2025 examination season."
     },
     {
         "src":  "/portfolio/brochure/brochure-07.jpg",
         "category":  "brochure",
         "width":  826,
-        "height":  1277
+        "height":  1277,
+        "alt":  "Sri Ram IIT-JEE and NEET Academy admissions flyer listing integrated courses and campus facilities."
     },
     {
         "src":  "/portfolio/brochure/brochure-08.jpg",
         "category":  "brochure",
         "width":  825,
-        "height":  1275
+        "height":  1275,
+        "alt":  "Isthrii ironing service promotional flyer showing service pricing, operating hours and home service details."
     },
     {
         "src":  "/portfolio/brochure/brochure-09.jpg",
         "category":  "brochure",
         "width":  825,
-        "height":  1275
+        "height":  1275,
+        "alt":  "Telugu eye-care awareness poster advertising an OCT retina scan camp with retinal images and clinic information."
     },
     {
         "src":  "/portfolio/brochure/brochure-10.jpg",
         "category":  "brochure",
         "width":  1050,
-        "height":  420
+        "height":  420,
+        "alt":  "Telugu promotional banner for homemade snacks and savouries with a selection of food photographs."
     },
     {
         "src":  "/portfolio/brochure/brochure-11.jpg",
         "category":  "brochure",
         "width":  1530,
-        "height":  855
+        "height":  855,
+        "alt":  "Enviro Blue DEF 20-litre diesel exhaust fluid product packaging artwork with truck, car and bus illustrations."
     },
     {
         "src":  "/portfolio/brochure/brochure-12.jpg",
@@ -231,7 +254,8 @@
         "src":  "/portfolio/brochure/brochure-14.jpg",
         "category":  "brochure",
         "width":  983,
-        "height":  1379
+        "height":  1379,
+        "alt":  "OptCare healthcare and hygiene brochure featuring care products for different stages of life."
     },
     {
         "src":  "/portfolio/brochure/brochure-15.jpg",
@@ -267,13 +291,15 @@
         "src":  "/portfolio/brochure/brochure-20.jpg",
         "category":  "brochure",
         "width":  2160,
-        "height":  1035
+        "height":  1035,
+        "alt":  "Malaxmi Sri Hariteja Meadows real estate brochure with project renderings, location map and nearby landmarks."
     },
     {
         "src":  "/portfolio/brochure/brochure-21.jpg",
         "category":  "brochure",
         "width":  825,
-        "height":  1275
+        "height":  1275,
+        "alt":  "Bharat FiberNet promotional flyer for home fibre internet and digital TV plans with package offers."
     },
     {
         "src":  "/portfolio/brochure/brochure-22.jpg",
@@ -291,79 +317,92 @@
         "src":  "/portfolio/brochure/brochure-24.jpg",
         "category":  "brochure",
         "width":  1050,
-        "height":  1680
+        "height":  1680,
+        "alt":  "Telugu religious event schedule poster with temple imagery, floral decoration and programme timings."
     },
     {
         "src":  "/portfolio/brochure/brochure-25.jpg",
         "category":  "brochure",
         "width":  1588,
-        "height":  993
+        "height":  993,
+        "alt":  "Telugu devotional invitation card with religious illustrations and event details."
     },
     {
         "src":  "/portfolio/brochure/brochure-26.jpg",
         "category":  "brochure",
         "width":  1155,
-        "height":  1785
+        "height":  1785,
+        "alt":  "GS Charity Hospital brochure describing its healthcare, education and personality development mission."
     },
     {
         "src":  "/portfolio/brochure/brochure-27.jpg",
         "category":  "brochure",
         "width":  2042,
-        "height":  2642
+        "height":  2642,
+        "alt":  "Sri Vagdevi Junior College admissions brochure featuring student results, courses and campus facilities."
     },
     {
         "src":  "/portfolio/brochure/brochure-28.jpg",
         "category":  "brochure",
         "width":  1530,
-        "height":  1980
+        "height":  1980,
+        "alt":  "Sri Ram Academy SCOPE exam promotional poster advertising JEE and NEET preparation, scholarships and rewards."
     },
     {
         "src":  "/portfolio/brochure/brochure-29.jpg",
         "category":  "brochure",
         "width":  1155,
-        "height":  1785
+        "height":  1785,
+        "alt":  "Sudhena Agro Farms Telugu promotional poster for a teak plantation project with plot sizes and pricing."
     },
     {
         "src":  "/portfolio/brochure/brochure-30.jpg",
         "category":  "brochure",
         "width":  1005,
-        "height":  1887
+        "height":  1887,
+        "alt":  "Mobile invitation mockup for a Krishna-themed family celebration with devotional artwork and WhatsApp messages."
     },
     {
         "src":  "/portfolio/brochure/brochure-31.jpg",
         "category":  "brochure",
         "width":  992,
-        "height":  1532
+        "height":  1532,
+        "alt":  "Tata AIA Life Insurance advisor recruitment flyer outlining eligibility categories and career opportunity benefits."
     },
     {
         "src":  "/portfolio/brochure/brochure-32.jpg",
         "category":  "brochure",
         "width":  2040,
-        "height":  1320
+        "height":  1320,
+        "alt":  "MS Villas real estate brochure page with exterior villa rendering and labelled ground-floor layout."
     },
     {
         "src":  "/portfolio/brochure/brochure-33.jpg",
         "category":  "brochure",
         "width":  2040,
-        "height":  1320
+        "height":  1320,
+        "alt":  "MS Villas brochure page showing labelled first-floor and second-floor residential layouts."
     },
     {
         "src":  "/portfolio/logo/logo-01.jpg",
         "category":  "logo",
         "width":  2361,
-        "height":  1258
+        "height":  1258,
+        "alt":  "DM Health logo for fitness, rehabilitation and wellbeing services, designed for Divesh Mukhyara."
     },
     {
         "src":  "/portfolio/logo/logo-02.jpg",
         "category":  "logo",
         "width":  1754,
-        "height":  1240
+        "height":  1240,
+        "alt":  "A3 Aim Ask Achieve logo with orange, green and red symbol and a motivational tagline."
     },
     {
         "src":  "/portfolio/logo/logo-03.jpg",
         "category":  "logo",
         "width":  2361,
-        "height":  1258
+        "height":  1258,
+        "alt":  "Dakshin Xpress food brand logo with a spoon and plate symbol in a red diamond."
     },
     {
         "src":  "/portfolio/logo/logo-04.jpg",
@@ -375,67 +414,78 @@
         "src":  "/portfolio/logo/logo-05.jpg",
         "category":  "logo",
         "width":  1346,
-        "height":  693
+        "height":  693,
+        "alt":  "Vikyanth Infra construction and infrastructure brand logo with a red building symbol."
     },
     {
         "src":  "/portfolio/logo/logo-06.jpg",
         "category":  "logo",
         "width":  2361,
-        "height":  1258
+        "height":  1258,
+        "alt":  "Kishore Pre-Engineered Buildings logo with a yellow and dark grey building mark."
     },
     {
         "src":  "/portfolio/logo/logo-07.jpg",
         "category":  "logo",
         "width":  2481,
-        "height":  1958
+        "height":  1958,
+        "alt":  "SCALE School of Construction Academic Learning and Entrepreneurship logo with three hard hats."
     },
     {
         "src":  "/portfolio/logo/logo-08.jpg",
         "category":  "logo",
         "width":  390,
-        "height":  204
+        "height":  204,
+        "alt":  "Motoron Lubricants oval black and silver brand logo."
     },
     {
         "src":  "/portfolio/logo/logo-09.jpg",
         "category":  "logo",
         "width":  2361,
-        "height":  1258
+        "height":  1258,
+        "alt":  "Indasia Health logo with a green and blue human figure and health-inspired symbol."
     },
     {
         "src":  "/portfolio/logo/logo-10.jpg",
         "category":  "logo",
         "width":  707,
-        "height":  359
+        "height":  359,
+        "alt":  "Skillopreneur logo with a red lion motif and the tagline Passion to Profession."
     },
     {
         "src":  "/portfolio/logo/logo-11.jpg",
         "category":  "logo",
         "width":  2361,
-        "height":  1258
+        "height":  1258,
+        "alt":  "Tirumala Travels wordmark with the tagline Creating Lasting Memories."
     },
     {
         "src":  "/portfolio/logo/logo-12.jpg",
         "category":  "logo",
         "width":  1754,
-        "height":  1240
+        "height":  1240,
+        "alt":  "Alternate Aim Ask Achieve logo featuring a green and yellow butterfly-inspired symbol."
     },
     {
         "src":  "/portfolio/logo/logo-13.jpg",
         "category":  "logo",
         "width":  2361,
-        "height":  1258
+        "height":  1258,
+        "alt":  "The Proficient Couriers Worldwide Express logo with a globe and aircraft route motif."
     },
     {
         "src":  "/portfolio/logo/logo-14.jpg",
         "category":  "logo",
         "width":  2361,
-        "height":  1258
+        "height":  1258,
+        "alt":  "Golkonda SPA logo with an orange and brown floral emblem."
     },
     {
         "src":  "/portfolio/logo/logo-15.jpg",
         "category":  "logo",
         "width":  2361,
-        "height":  1258
+        "height":  1258,
+        "alt":  "The Event Pundit logo with colourful spiral shapes beside the wordmark."
     },
     {
         "src":  "/portfolio/logo/logo-16.jpg",
@@ -465,13 +515,15 @@
         "src":  "/portfolio/logo/logo-20.jpg",
         "category":  "logo",
         "width":  2361,
-        "height":  1258
+        "height":  1258,
+        "alt":  "Goodlife Hospitals logo with a green and blue floral symbol and healthcare tagline."
     },
     {
         "src":  "/portfolio/logo/logo-21.jpg",
         "category":  "logo",
         "width":  1712,
-        "height":  821
+        "height":  821,
+        "alt":  "Skyrist logo with a multicoloured star-shaped symbol."
     },
     {
         "src":  "/portfolio/logo/logo-22.jpg",
@@ -483,61 +535,71 @@
         "src":  "/portfolio/logo/logo-23.jpg",
         "category":  "logo",
         "width":  1346,
-        "height":  827
+        "height":  827,
+        "alt":  "Vikyath Infra logo with a colourful building symbol and customer satisfaction tagline."
     },
     {
         "src":  "/portfolio/logo/logo-24.jpg",
         "category":  "logo",
         "width":  2361,
-        "height":  1258
+        "height":  1258,
+        "alt":  "Cerberus Information Technologies Private Limited logo in white lettering on a green shape."
     },
     {
         "src":  "/portfolio/logo/logo-25.jpg",
         "category":  "logo",
         "width":  2361,
-        "height":  1258
+        "height":  1258,
+        "alt":  "Aksharaabyasa Educational Academy logo with an open book and flame emblem."
     },
     {
         "src":  "/portfolio/logo/logo-26.jpg",
         "category":  "logo",
         "width":  1816,
-        "height":  845
+        "height":  845,
+        "alt":  "audioNext LLP logo with a multicoloured sound wave motif."
     },
     {
         "src":  "/portfolio/logo/logo-27.jpg",
         "category":  "logo",
         "width":  2361,
-        "height":  1258
+        "height":  1258,
+        "alt":  "Vishal Prakruthi Resorts logo with a leaf symbol and balanced life tagline."
     },
     {
         "src":  "/portfolio/logo/logo-28.jpg",
         "category":  "logo",
         "width":  1712,
-        "height":  821
+        "height":  821,
+        "alt":  "Veduka Convention logo with an ornate canopy motif and Celebrating Life tagline."
     },
     {
         "src":  "/portfolio/logo/logo-29.jpg",
         "category":  "logo",
         "width":  1921,
-        "height":  1281
+        "height":  1281,
+        "alt":  "Tanushree Projects logo with stylised building shapes, a sun and flying birds."
     },
     {
         "src":  "/portfolio/package/package-01.jpg",
         "category":  "package",
         "width":  1488,
-        "height":  530
+        "height":  530,
+        "alt":  "Crystovit chocolate flavour protein powder pouch artwork with nutrition information and product ingredients."
     },
     {
         "src":  "/portfolio/package/package-02.jpg",
         "category":  "package",
         "width":  1181,
-        "height":  1181
+        "height":  1181,
+        "alt":  "OptCare bath towelettes pack design for ten alcohol-free antiseptic wipes."
     },
     {
         "src":  "/portfolio/package/package-03.jpg",
         "category":  "package",
         "width":  2481,
-        "height":  721
+        "height":  721,
+        "alt":  "Bambino spaghetti pasta packaging panel featuring durum wheat semolina messaging."
     },
     {
         "src":  "/portfolio/package/package-04.jpg",
@@ -549,7 +611,8 @@
         "src":  "/portfolio/package/package-05.jpg",
         "category":  "package",
         "width":  1002,
-        "height":  1175
+        "height":  1175,
+        "alt":  "X-Trend pre-filter water purifier carton dieline with product images, specifications and packaging panels."
     },
     {
         "src":  "/portfolio/package/package-06.jpg",
@@ -561,12 +624,14 @@
         "src":  "/portfolio/package/package-07.jpg",
         "category":  "package",
         "width":  1441,
-        "height":  1441
+        "height":  1441,
+        "alt":  "OptCare nitrile examination gloves carton dieline showing single-use, non-sterile and ambidextrous product details."
     },
     {
         "src":  "/portfolio/package/package-08.jpg",
         "category":  "package",
         "width":  1181,
-        "height":  1181
+        "height":  1181,
+        "alt":  "OptCare bath towelettes sachet packaging design with alcohol-free, paraben-free and antiseptic formula claims."
     }
 ]

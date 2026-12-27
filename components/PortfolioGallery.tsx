@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 
-type Item = { src: string; category: string; width: number; height: number };
+type Item = { src: string; category: string; width: number; height: number; alt: string };
 
 const LABELS: Record<string, string> = {
   brochure: "Brochures",
@@ -43,21 +43,18 @@ export default function PortfolioGallery({ items }: { items: Item[] }) {
       </p>
 
       <div className="portfolio-masonry">
-        {shown.map((item) => {
-          const number = item.src.match(/-(\d+)\.jpg$/)?.[1] ?? "";
-          return (
-            <a key={item.src} className="portfolio-item" href={item.src} target="_blank" rel="noopener noreferrer">
-              <Image
-                src={item.src}
-                alt={`${LABELS[item.category] ?? item.category} design work sample ${Number(number) || ""}`.trim()}
-                width={item.width}
-                height={item.height}
-                sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"
-                loading="lazy"
-              />
-            </a>
-          );
-        })}
+        {shown.map((item) => (
+          <a key={item.src} className="portfolio-item" href={item.src} target="_blank" rel="noopener noreferrer" aria-label={item.alt}>
+            <Image
+              src={item.src}
+              alt={item.alt}
+              width={item.width}
+              height={item.height}
+              sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"
+              loading="lazy"
+            />
+          </a>
+        ))}
       </div>
     </div>
   );
