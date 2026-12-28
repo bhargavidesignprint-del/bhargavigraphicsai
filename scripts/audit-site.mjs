@@ -42,6 +42,8 @@ const SERVICE_SLUGS = [
   "cloth-printing",
   "brochure-printing",
   "flyers-pamphlets",
+  "offset-printing-hyderabad",
+  "digital-printing-hyderabad",
   "id-cards",
   "bill-books",
   "letterhead-printing",

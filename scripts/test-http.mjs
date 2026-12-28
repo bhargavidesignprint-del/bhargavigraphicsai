@@ -930,6 +930,40 @@ async function main() {
     assert.ok(galleryHtml.includes("/products/visiting-card-printing-2.svg"));
     assert.ok(galleryHtml.includes("/products/visiting-card-printing-3.svg"));
 
+    for (const [slug, expectedDescription] of [
+      [
+        "offset-printing-hyderabad",
+        "Offset printing in Hyderabad for larger runs of brochures, catalogues and flyers. Arranged through production partners by Bhargavi Graphics. Request a quotation.",
+      ],
+      [
+        "digital-printing-hyderabad",
+        "Digital printing in Hyderabad for short runs, smaller batches and flexible quantities. Arranged through production partners by Bhargavi Graphics. Request a quotation.",
+      ],
+    ]) {
+      const res = await fetch(`${base}/${slug}`);
+      assert.equal(res.status, 200, `${slug} page`);
+      const html = await res.text();
+      const meta = (attr, value) =>
+        (html.match(new RegExp(`<meta[^>]*${attr}="${value}"[^>]*content="([^"]*)"`, "i")) || [])[1] || "";
+      const description = meta("name", "description");
+      assert.equal(description, expectedDescription);
+      assert.ok(description.length >= 50 && description.length <= 180, `${slug} description length ${description.length}`);
+      assert.equal(meta("property", "og:description"), expectedDescription);
+      assert.equal(meta("name", "twitter:description"), expectedDescription);
+    }
+
+    for (const [slug, expectedRelated] of [
+      ["brochure-printing", ["offset-printing-hyderabad", "flyers-pamphlets", "digital-printing-hyderabad"]],
+      ["flyers-pamphlets", ["digital-printing-hyderabad", "offset-printing-hyderabad", "brochure-printing"]],
+    ]) {
+      const res = await fetch(`${base}/${slug}`);
+      assert.equal(res.status, 200, `${slug} page`);
+      const html = await res.text();
+      for (const related of expectedRelated) {
+        assert.ok(html.includes(`href="/${related}"`), `${slug} should link related service ${related}`);
+      }
+    }
+
     const servicesHub = await fetch(`${base}/services`);
     assert.equal(servicesHub.status, 200);
     const hubHtml = await servicesHub.text();

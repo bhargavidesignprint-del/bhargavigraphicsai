@@ -26,12 +26,22 @@ const SERVICE_META_TITLES: Record<string, string> = {
   "cloth-printing": "T-Shirt & Cloth Flag Printing in Hyderabad",
 };
 
+/** Concise metadata descriptions where the default template would exceed 180 characters. */
+const SERVICE_META_DESCRIPTIONS: Record<string, string> = {
+  "offset-printing-hyderabad":
+    "Offset printing in Hyderabad for larger runs of brochures, catalogues and flyers. Arranged through production partners by Bhargavi Graphics. Request a quotation.",
+  "digital-printing-hyderabad":
+    "Digital printing in Hyderabad for short runs, smaller batches and flexible quantities. Arranged through production partners by Bhargavi Graphics. Request a quotation.",
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = products.find((x) => x.slug === slug);
   if (!p) return { title: "Page not found" };
   const title = SERVICE_META_TITLES[p.slug] || `${p.name} in Hyderabad`;
-  const description = `${p.short} Printing arranged through production partners by ${SITE.name}, Hyderabad. Request a quotation.`;
+  const description =
+    SERVICE_META_DESCRIPTIONS[p.slug] ||
+    `${p.short} Printing arranged through production partners by ${SITE.name}, Hyderabad. Request a quotation.`;
   const ogImage = { url: "/og-default.jpg", width: 1200, height: 630, alt: `${p.name} — ${SITE.name}` };
   return {
     title,
