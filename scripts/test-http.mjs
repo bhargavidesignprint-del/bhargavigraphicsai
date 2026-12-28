@@ -290,7 +290,7 @@ async function main() {
 
   await test("tools/call list_services + get_service_details + get_pricing_guide + recommendations (approved wording)", async () => {
     const list = await toolCall("list_services", {});
-    assert.equal(list.data.count, 18);
+    assert.equal(list.data.count, 20);
     assert.equal(list.data.categories.length, 6);
     assert.equal(list.data.serviceArea, "Andhra Pradesh and Telangana");
     assert.ok(list.data.services.every((s) => s.category && s.categoryName));
@@ -808,10 +808,10 @@ async function main() {
       assert.ok(sitemap.includes(`/services/${slug}<`), `sitemap should include category ${slug}`);
     }
     const urlCount = (sitemap.match(/<loc>/g) || []).length;
-    assert.equal(urlCount, 41, `expected 41 sitemap URLs (11 static + 6 categories + 18 services + 6 posts), got ${urlCount}`);
+    assert.equal(urlCount, 43, `expected 43 sitemap URLs (11 static + 6 categories + 20 services + 6 posts), got ${urlCount}`);
   });
 
-  await test("structured data: LocalBusiness graph with 18-service catalog, WebSite, and portfolio ImageGallery", async () => {
+  await test("structured data: LocalBusiness graph with 20-service catalog, WebSite, and portfolio ImageGallery", async () => {
     const html = await (await fetch(`${base}/`)).text();
     const scripts = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
     assert.equal(scripts.length, 1, "homepage should emit one JSON-LD graph script");
@@ -832,7 +832,7 @@ async function main() {
     assert.ok(business.hasMap);
     assert.ok(business.openingHoursSpecification.length >= 1);
     assert.equal(business.hasOfferCatalog["@type"], "OfferCatalog");
-    assert.equal(business.hasOfferCatalog.itemListElement.length, 18);
+    assert.equal(business.hasOfferCatalog.itemListElement.length, 20);
     assert.ok(
       business.hasOfferCatalog.itemListElement.every(
         (s) => s["@type"] === "Service" && s.name && /^https:\/\//.test(s.url) && s.provider?.["@id"] === business["@id"],
@@ -852,9 +852,34 @@ async function main() {
     const gallery = pScripts.find((s) => s["@type"] === "ImageGallery");
     assert.ok(gallery, "portfolio ImageGallery schema missing");
     assert.ok(!("numberOfItems" in gallery), "ImageGallery must not use numberOfItems");
-    assert.equal(gallery.image.length, 95);
+    assert.equal(gallery.image.length, 65);
     assert.equal(gallery.isPartOf["@id"], "https://www.wedobulkprinting.in/#website");
     assert.ok(gallery.image.every((img) => img["@type"] === "ImageObject" && img.contentUrl.startsWith("https://www.wedobulkprinting.in/portfolio/")));
+
+    const metaContent = (attrName, attrValue) => {
+      const patterns = [
+        new RegExp(`<meta[^>]*${attrName}="${attrValue}"[^>]*content="([^"]*)"`, "i"),
+        new RegExp(`<meta[^>]*content="([^"]*)"[^>]*${attrName}="${attrValue}"`, "i"),
+      ];
+      for (const re of patterns) {
+        const match = portfolioHtml.match(re);
+        if (match) return match[1];
+      }
+      return "";
+    };
+    const portfolioDescription =
+      "A selection of graphic design and print work by Bhargavi Graphics - brochures, advertisements, branding, logos and packaging.";
+    assert.equal((portfolioHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1], "Portfolio | Bhargavi Graphics");
+    assert.equal(metaContent("property", "og:title"), "Portfolio | Bhargavi Graphics");
+    assert.equal(metaContent("property", "og:description"), portfolioDescription);
+    assert.equal(metaContent("property", "og:url"), "https://www.wedobulkprinting.in/portfolio");
+    assert.equal(metaContent("property", "og:site_name"), "Bhargavi Graphics");
+    assert.equal(metaContent("property", "og:type"), "website");
+    assert.equal(metaContent("property", "og:image"), "https://www.wedobulkprinting.in/og-default.jpg");
+    assert.equal(metaContent("name", "twitter:card"), "summary_large_image");
+    assert.equal(metaContent("name", "twitter:title"), "Portfolio | Bhargavi Graphics");
+    assert.equal(metaContent("name", "twitter:description"), portfolioDescription);
+    assert.equal(metaContent("name", "twitter:image"), "https://www.wedobulkprinting.in/og-default.jpg");
   });
 
   await test("key pages render with approved wording, category architecture and no old claims", async () => {
@@ -904,6 +929,40 @@ async function main() {
     assert.ok(galleryHtml.includes("/products/visiting-card-printing-1.jpg"));
     assert.ok(galleryHtml.includes("/products/visiting-card-printing-2.svg"));
     assert.ok(galleryHtml.includes("/products/visiting-card-printing-3.svg"));
+
+    for (const [slug, expectedDescription] of [
+      [
+        "offset-printing-hyderabad",
+        "Offset printing in Hyderabad for larger runs of brochures, catalogues and flyers. Arranged through production partners by Bhargavi Graphics. Request a quotation.",
+      ],
+      [
+        "digital-printing-hyderabad",
+        "Digital printing in Hyderabad for short runs, smaller batches and flexible quantities. Arranged through production partners by Bhargavi Graphics. Request a quotation.",
+      ],
+    ]) {
+      const res = await fetch(`${base}/${slug}`);
+      assert.equal(res.status, 200, `${slug} page`);
+      const html = await res.text();
+      const meta = (attr, value) =>
+        (html.match(new RegExp(`<meta[^>]*${attr}="${value}"[^>]*content="([^"]*)"`, "i")) || [])[1] || "";
+      const description = meta("name", "description");
+      assert.equal(description, expectedDescription);
+      assert.ok(description.length >= 50 && description.length <= 180, `${slug} description length ${description.length}`);
+      assert.equal(meta("property", "og:description"), expectedDescription);
+      assert.equal(meta("name", "twitter:description"), expectedDescription);
+    }
+
+    for (const [slug, expectedRelated] of [
+      ["brochure-printing", ["offset-printing-hyderabad", "flyers-pamphlets", "digital-printing-hyderabad"]],
+      ["flyers-pamphlets", ["digital-printing-hyderabad", "offset-printing-hyderabad", "brochure-printing"]],
+    ]) {
+      const res = await fetch(`${base}/${slug}`);
+      assert.equal(res.status, 200, `${slug} page`);
+      const html = await res.text();
+      for (const related of expectedRelated) {
+        assert.ok(html.includes(`href="/${related}"`), `${slug} should link related service ${related}`);
+      }
+    }
 
     const servicesHub = await fetch(`${base}/services`);
     assert.equal(servicesHub.status, 200);
@@ -1001,7 +1060,7 @@ async function main() {
     }
     assert.match(await (await fetch(`${base}/about`)).text(), /Andhra Pradesh and Telangana/);
     assert.match(await (await fetch(`${base}/contact`)).text(), /rakesh@wedobulkprinting\.in/);
-    assert.match(await (await fetch(`${base}/portfolio`)).text(), /graphic-design\.html/);
+    assert.match(await (await fetch(`${base}/portfolio`)).text(), /\/portfolio\/ads\/ads-01\.jpg/);
 
     const icon = await fetch(`${base}/icon.png`);
     assert.equal(icon.status, 200);

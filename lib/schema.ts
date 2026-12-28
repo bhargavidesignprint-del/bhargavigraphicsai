@@ -12,6 +12,16 @@ export const BUSINESS_ID = `${SITE.url}/#business`;
 export const WEBSITE_ID = `${SITE.url}/#website`;
 export const LOGO_ID = `${SITE.url}/#logo`;
 
+/** Serialize JSON-LD safely for inline script embedding. */
+export function serializeJsonLd(data: unknown): string {
+  return (JSON.stringify(data) ?? "")
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
 export const postalAddress = {
   "@type": "PostalAddress",
   addressLocality: "Hyderabad",

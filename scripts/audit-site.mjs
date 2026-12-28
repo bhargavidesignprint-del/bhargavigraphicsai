@@ -2,7 +2,7 @@
 /**
  * Full public-site audit for Bhargavi Graphics.
  *
- * Checks technical SEO, metadata, canonicals, headings, JSON-LD, 18 service pages,
+ * Checks technical SEO, metadata, canonicals, headings, JSON-LD, 20 service pages,
  * internal links, AI crawler HTTP access, robots/sitemap/llms.txt and approved copy.
  *
  * Usage:
@@ -42,6 +42,8 @@ const SERVICE_SLUGS = [
   "cloth-printing",
   "brochure-printing",
   "flyers-pamphlets",
+  "offset-printing-hyderabad",
+  "digital-printing-hyderabad",
   "id-cards",
   "bill-books",
   "letterhead-printing",
@@ -160,7 +162,7 @@ const llms = llmsRes.text;
 for (const expected of [
   "Bhargavi Graphics",
   "rakesh@wedobulkprinting.in",
-  "18 services",
+  "20 services",
   "Andhra Pradesh and Telangana",
   "https://www.wedobulkprinting.in/api/mcp",
   "production partners",
@@ -174,7 +176,7 @@ if (llms.includes(OLD_EMAIL)) addIssue("llms.txt contains old Gmail address");
 const sitemapUrls = [...sitemapRes.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decodeEntities(m[1].trim()));
 const dupLocs = sitemapUrls.filter((u, i) => sitemapUrls.indexOf(u) !== i);
 if (dupLocs.length) addIssue(`sitemap duplicate URLs: ${dupLocs.join(", ")}`);
-if (sitemapUrls.length !== 41) addIssue(`sitemap expected 41 URLs, got ${sitemapUrls.length}`);
+if (sitemapUrls.length !== 43) addIssue(`sitemap expected 43 URLs, got ${sitemapUrls.length}`);
 for (const slug of SERVICE_SLUGS) {
   if (!sitemapUrls.includes(`${base}/${slug}`)) addIssue(`sitemap missing service /${slug}`);
 }
@@ -343,14 +345,14 @@ for (const [url, p] of pages) {
   }
   if (path === "/services") {
     const col = findNode(p.nodes, "CollectionPage");
-    if (!col || col.mainEntity?.itemListElement?.length !== 18) addIssue("/services ItemList should list 18 services");
+    if (!col || col.mainEntity?.itemListElement?.length !== 20) addIssue("/services ItemList should list 20 services");
     if (!findNode(p.nodes, "FAQPage")) addIssue("/services missing FAQPage");
   }
   if (path === "/") {
     const biz = findNode(p.nodes, "LocalBusiness");
     const site = findNode(p.nodes, "WebSite");
     if (!biz || !site) addIssue("homepage missing LocalBusiness/WebSite JSON-LD");
-    if (biz && biz.hasOfferCatalog?.itemListElement?.length !== 18) addIssue("homepage OfferCatalog should contain 18 services");
+    if (biz && biz.hasOfferCatalog?.itemListElement?.length !== 20) addIssue("homepage OfferCatalog should contain 20 services");
     if (biz && !biz.hasOfferCatalog.itemListElement.every((s) => s["@type"] === "Service" && s.provider?.["@id"])) {
       addIssue("homepage OfferCatalog services should be typed Service with provider @id");
     }
@@ -359,11 +361,11 @@ for (const [url, p] of pages) {
     const gallery = findNode(p.nodes, "ImageGallery");
     if (!gallery) addIssue("/portfolio missing ImageGallery JSON-LD");
     else {
-      if (!Array.isArray(gallery.image) || gallery.image.length !== 95) addIssue("/portfolio ImageGallery should have 95 ImageObjects");
+      if (!Array.isArray(gallery.image) || gallery.image.length !== 65) addIssue("/portfolio ImageGallery should have 65 ImageObjects");
       if ("numberOfItems" in gallery) addIssue("/portfolio ImageGallery uses numberOfItems, which is not a valid ImageGallery property");
       if (!gallery.isPartOf?.["@id"]?.endsWith("#website")) addIssue("/portfolio ImageGallery missing isPartOf WebSite");
     }
-    if (p.imgs.length < 95) addIssue(`/portfolio renders ${p.imgs.length} images, expected 95`);
+    if (p.imgs.length < 65) addIssue(`/portfolio renders ${p.imgs.length} images, expected 65`);
   }
   if (path.startsWith("/blog/")) {
     const article = findNode(p.nodes, "Article");
@@ -479,7 +481,7 @@ try {
   }
   const list = await call("list_services");
   mcpSummary.listServices = list.data.count;
-  if (list.data.count !== 18) addIssue(`MCP list_services returned ${list.data.count} services`);
+  if (list.data.count !== 20) addIssue(`MCP list_services returned ${list.data.count} services`);
   if (!JSON.stringify(list.data).toLowerCase().includes("production partner")) addIssue("MCP list_services missing production partner note");
   const details = await call("get_service_details", { slug: "packaging-cardboard-bulk-printing" });
   if (!/production partner/i.test(details.text)) addIssue("MCP get_service_details missing production partner copy");

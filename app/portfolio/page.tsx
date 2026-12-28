@@ -3,12 +3,37 @@ import type { Metadata } from "next";
 import PortfolioGallery from "@/components/PortfolioGallery";
 import portfolio from "@/data/portfolio.json";
 import { SITE, PRODUCTION_PARTNER_NOTE, waLink } from "@/lib/config";
-import { BUSINESS_ID, WEBSITE_ID } from "@/lib/schema";
+import { BUSINESS_ID, WEBSITE_ID, serializeJsonLd } from "@/lib/schema";
+
+const PORTFOLIO_TITLE = "Portfolio";
+const PORTFOLIO_DESCRIPTION = `A selection of graphic design and print work by ${SITE.name} - brochures, advertisements, branding, logos and packaging.`;
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: `A selection of graphic design and print work by ${SITE.name} - brochures, advertisements, branding, logos and packaging.`,
+  title: PORTFOLIO_TITLE,
+  description: PORTFOLIO_DESCRIPTION,
   alternates: { canonical: "/portfolio" },
+  openGraph: {
+    siteName: SITE.name,
+    type: "website",
+    locale: "en_IN",
+    title: `${PORTFOLIO_TITLE} | ${SITE.name}`,
+    description: PORTFOLIO_DESCRIPTION,
+    url: `${SITE.url}/portfolio`,
+    images: [
+      {
+        url: "/og-default.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${SITE.name} design and print portfolio`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${PORTFOLIO_TITLE} | ${SITE.name}`,
+    description: PORTFOLIO_DESCRIPTION,
+    images: ["/og-default.jpg"],
+  },
 };
 
 export default function PortfolioPage() {
@@ -64,7 +89,7 @@ export default function PortfolioPage() {
             <a className="btn g" href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
           </div>
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldGallery) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ldGallery) }} />
       </div>
     </div>
   );

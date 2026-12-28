@@ -152,12 +152,12 @@ async function main() {
     assert.deepEqual(uris, ["contact://info", "pricing://guide", "services://catalog"]);
     const catalog = await client.readResource({ uri: "services://catalog" });
     const parsed = JSON.parse(catalog.contents[0].text);
-    assert.equal(parsed.length, 18);
+    assert.equal(parsed.length, 20);
     assert.ok(parsed.every((p) => p.categoryName && p.moq === STATEMENTS.moq && p.pricing === STATEMENTS.pricing));
     assertNoOldClaims(parsed, "services://catalog");
     const pricingResource = JSON.parse((await client.readResource({ uri: "pricing://guide" })).contents[0].text);
     assert.equal(pricingResource.minimumOrderQuantity, STATEMENTS.moq);
-    console.log("  ✓ resources list/read work (catalog has 18 entries with approved wording)");
+    console.log("  ✓ resources list/read work (catalog has 20 entries with approved wording)");
 
     console.log("\nMCP stdio tests passed.");
   } finally {
