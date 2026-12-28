@@ -150,11 +150,11 @@ await check("robots.txt allows OAI-SearchBot and other AI agents on public pages
 });
 
 // --- llms.txt -----------------------------------------------------------------
-await check("llms.txt describes the business, 18 services, contact email, approved wording and MCP", async () => {
+await check("llms.txt describes the business, 20 services, contact email, approved wording and MCP", async () => {
   const { res, text } = await fetchText(`${base}/llms.txt`);
   assert(res.status === 200, `HTTP ${res.status}`);
   assert(text.includes("Bhargavi Graphics"), "missing business name");
-  assert(text.includes("18 services"), "missing 18 services count");
+  assert(text.includes("20 services"), "missing 20 services count");
   assert(text.includes(EXPECTED_EMAIL), "missing public email");
   assert(!text.includes(OLD_EMAIL), "contains old Gmail address");
   for (const s of STATEMENTS) assert(text.includes(s), `missing approved statement: ${s.slice(0, 40)}…`);
@@ -173,7 +173,7 @@ await check("sitemap.xml lists all pages and every URL returns HTTP 200", async 
   assert(res.status === 200, `HTTP ${res.status}`);
   sitemapUrls = [...text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
   assert(new Set(sitemapUrls).size === sitemapUrls.length, "duplicate URLs in sitemap");
-  assert(sitemapUrls.length === 41, `expected 41 URLs (11 static + 6 categories + 18 services + 6 guides), got ${sitemapUrls.length}`);
+  assert(sitemapUrls.length === 43, `expected 43 URLs (11 static + 6 categories + 20 services + 6 guides), got ${sitemapUrls.length}`);
   for (const u of sitemapUrls) assert(u.startsWith(`${base}/`), `unexpected host in sitemap: ${u}`);
   const bad = [];
   const queue = [...sitemapUrls];
@@ -213,7 +213,7 @@ await check("homepage has complete SEO/social metadata and LocalBusiness + WebSi
   const area = JSON.stringify(business.areaServed || "");
   assert(area.includes("Andhra Pradesh") && area.includes("Telangana"), "areaServed missing AP/Telangana");
   const catalog = business.hasOfferCatalog;
-  assert(catalog && catalog.itemListElement?.length === 18, `expected 18 services in OfferCatalog, got ${catalog?.itemListElement?.length}`);
+  assert(catalog && catalog.itemListElement?.length === 20, `expected 20 services in OfferCatalog, got ${catalog?.itemListElement?.length}`);
   assert(catalog.itemListElement.every((s) => s["@type"] === "Service" && s.name && /^https:\/\//.test(s.url || "")), "catalog items must be Services with names and URLs");
   const website = findNode(nodes, "WebSite");
   assert(website && website["@id"]?.endsWith("#website"), "WebSite node missing");
@@ -221,7 +221,7 @@ await check("homepage has complete SEO/social metadata and LocalBusiness + WebSi
   assert(!scripts.some((s) => s.includes('"@type":"Offer"')), "must not publish Offer/price data");
   assert(!html.includes(OLD_EMAIL), "homepage contains old Gmail address");
   assert(html.includes(EXPECTED_EMAIL), "homepage missing public email");
-  return `${nodes.length} JSON-LD nodes, 18 services`;
+  return `${nodes.length} JSON-LD nodes, 20 services`;
 });
 
 // --- service page -------------------------------------------------------------
@@ -240,13 +240,13 @@ await check("service page has Service, FAQPage and Breadcrumb JSON-LD linked to 
 });
 
 // --- services hub + category --------------------------------------------------
-await check("services hub lists 18 services and FAQs in JSON-LD", async () => {
+await check("services hub lists 20 services and FAQs in JSON-LD", async () => {
   const { nodes } = await fetchJsonLd(`${base}/services`);
   const page = findNode(nodes, "CollectionPage");
   assert(page && page.about?.["@id"]?.endsWith("#business"), "CollectionPage missing business reference");
-  assert(page.mainEntity?.["@type"] === "ItemList" && page.mainEntity.itemListElement?.length === 18, "expected ItemList of 18 services");
+  assert(page.mainEntity?.["@type"] === "ItemList" && page.mainEntity.itemListElement?.length === 20, "expected ItemList of 20 services");
   assert(findNode(nodes, "FAQPage"), "FAQPage missing on /services");
-  return "18 services + FAQPage";
+  return "20 services + FAQPage";
 });
 
 await check("category page has CollectionPage ItemList and breadcrumb", async () => {
@@ -259,24 +259,24 @@ await check("category page has CollectionPage ItemList and breadcrumb", async ()
 });
 
 // --- portfolio -----------------------------------------------------------------
-await check("portfolio page has ImageGallery JSON-LD for all 95 images and reachable samples", async () => {
+await check("portfolio page has ImageGallery JSON-LD for all 65 images and reachable samples", async () => {
   const { html, nodes } = await fetchJsonLd(`${base}/portfolio`);
   const gallery = findNode(nodes, "ImageGallery");
   assert(gallery, "ImageGallery missing");
   assert(!("numberOfItems" in gallery), "ImageGallery must not use numberOfItems");
   const images = gallery.image || [];
-  assert(images.length === 95, `expected 95 ImageObjects, got ${images.length}`);
+  assert(images.length === 65, `expected 65 ImageObjects, got ${images.length}`);
   for (const img of images) {
     assert(img.contentUrl?.startsWith(`${base}/portfolio/`), `unexpected image URL ${img.contentUrl}`);
     assert(img.width > 0 && img.height > 0, "image dimensions missing");
   }
-  for (const idx of [0, 47, 94]) {
+  for (const idx of [0, 32, 64]) {
     const r = await fetch(images[idx].contentUrl);
     assert(r.status === 200, `portfolio image ${images[idx].contentUrl} returned ${r.status}`);
   }
   const visibleItems = (html.match(/class="portfolio-item"/g) || []).length;
-  assert(visibleItems === 95, `expected 95 rendered portfolio items, got ${visibleItems}`);
-  return "95 images in schema and HTML";
+  assert(visibleItems === 65, `expected 65 rendered portfolio items, got ${visibleItems}`);
+  return "65 images in schema and HTML";
 });
 
 // --- about / contact / guide ---------------------------------------------------
