@@ -190,9 +190,9 @@ Commands executed 1 Jan 2027 after code changes:
 | Task | Status | Details |
 | --- | --- | --- |
 | 14.1 Commit local changes | DONE | Verified changes committed as `321ba58` on `main` (then tracker update committed after deployment). |
-| 14.2 Production deployment | DONE (1 Jan 2027) | User supplied Vercel token (`vercel-seo.txt`); production deployment `dpl_AaHyFYbxpNgZog1vWLaDFatTmk8d` built and aliased to `https://www.wedobulkprinting.in`. Local `.vercel/project.json` orgId was stale (`team_Oa9x...`) and was updated to the token's project team (`team_cb9txaKYZFnHirnR5dpeuZkR`). |
+| 14.2 Production deployment | DONE (1 Jan 2027) | User supplied Vercel token (`vercel-seo.txt`); production deployment `dpl_AaHyFYbxpNgZog1vWLaDFatTmk8d` built and aliased to `https://www.wedobulkprinting.in`. Local `.vercel/project.json` orgId was stale (`team_Oa9x...`) and was updated to the token's project team (`team_cb9txaKYZFnHirnR5dpeuZkR`). Commits `321ba58` and `d793838` were pushed to GitHub `main`; the GitHub-triggered production build `dpl_26AFPjT3ziLMQussk5khgmKPmWku` also reached READY. |
 | 14.3 Post-deploy verification | DONE | Live `audit:site`: **0 issues, 0 warnings** (43/43 pages, 43/43 unique titles/descriptions, 43/43 JSON-LD parsed, 108 internal links). Live `check:ai`: **12/12 passed**. Live checks confirmed contact/footer/about show the full address, map link present, LocalBusiness schema includes `streetAddress` + `postalCode`, `llms.txt` has address, `robots.txt` has production sitemap URL. |
-| 14.4 Post-deploy manual submissions | PENDING / BLOCKED | Resubmit sitemap in GSC/Bing and submit updated URLs via IndexNow once after deployment; GSC/Bing dashboards still require owner sign-in (tracked in Phases 9–10). |
+| 14.4 Post-deploy submissions | PARTIAL | IndexNow: all 43 live sitemap URLs submitted once to `api.indexnow.org` and `www.bing.com` — both returned HTTP 200 (accepted; not a guarantee of indexing). GSC/Bing sitemap dashboard resubmission and indexing checks still require owner sign-in (tracked in Phases 9–10). |
 | 14.5 GBP / Bing Places execution | BLOCKED | See Phase 10; requires owner account access, verification, Sunday/holiday hours confirmation, and photo files upload. |
 | 14.6 Ongoing monitoring | READY | Weekly/monthly cadence and CSV trackers saved in `docs/growth/`; GSC baseline stored outside repo. |
 
@@ -204,5 +204,5 @@ Commands executed 1 Jan 2027 after code changes:
 2. **Bing Places** — requires owner Microsoft sign-in and verification; complete only after GBP is verified.
 3. **Bing Webmaster Tools dashboard indexing data** — requires signed-in Microsoft/Bing session.
 4. **GA4** — confirm whether a measurement ID/property exists; add `NEXT_PUBLIC_GA_ID` in Vercel Production and verify events after deployment.
-5. **Post-deploy sitemap/IndexNow resubmission** — requires GSC/Bing dashboard sign-in (or approval to submit via IndexNow using the existing key).
+5. **GSC/Bing dashboard sitemap resubmission and indexing checks** — require owner sign-in. IndexNow was already submitted for all 43 URLs with HTTP 200 acceptance.
 6. **Photo files** — attached in chat on 1 Jan 2027 but not written to repo/temp; upload directly in GBP or provide local image files if website/GBP integration is wanted.
