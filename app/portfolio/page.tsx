@@ -79,6 +79,27 @@ export default function PortfolioPage() {
 
         <p className="muted small">© {SITE.name}. All designs shown are original work. Please do not copy or reuse without permission.</p>
 
+        <section className="section-block">
+          <h2>Printing services for these designs</h2>
+          <p className="muted small">
+            Designs shown here can be adapted for printing arranged through production partners. Explore the
+            matching services for specifications and quotation details.
+          </p>
+          <div className="category-links">
+            <Link href="/brochure-printing" className="category-chip">Brochure &amp; Catalogue Printing</Link>
+            <Link href="/flyers-pamphlets" className="category-chip">Flyers &amp; Pamphlets</Link>
+            <Link href="/flex-vinyl-printing" className="category-chip">Flex &amp; Vinyl Printing</Link>
+            <Link href="/packaging-cardboard-bulk-printing" className="category-chip">Packaging &amp; Cardboard Boxes</Link>
+            <Link href="/labels-stickers-printing" className="category-chip">Labels &amp; Stickers</Link>
+            <Link href="/visiting-card-printing" className="category-chip">Visiting Cards</Link>
+            <Link href="/services" className="category-chip category-chip-all">View all services</Link>
+          </div>
+          <p className="muted small" style={{ marginTop: 10 }}>
+            Prefer reading first? See the <Link href="/blog">printing guides</Link> or{" "}
+            <Link href="/request-a-quote">request a quotation</Link>.
+          </p>
+        </section>
+
         <div className="card cta-inline" style={{ marginTop: 20 }}>
           <div>
             <h2 style={{ marginBottom: 4 }}>Like what you see?</h2>

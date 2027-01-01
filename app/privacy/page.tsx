@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { SITE } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description: `How ${SITE.name} collects, uses and protects the details you share through quotation requests, WhatsApp and AI assistant enquiries.`,
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+  imageAlt: `${SITE.name} privacy policy`,
+});
 
 const UPDATED = "23 December 2026";
 
@@ -95,7 +96,7 @@ export default function PrivacyPage() {
 
       <h2>Contact</h2>
       <p>
-        Bhargavi Graphics, Hyderabad, Telangana, India.
+        Bhargavi Graphics, {SITE.address}.
         <br />
         Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         <br />

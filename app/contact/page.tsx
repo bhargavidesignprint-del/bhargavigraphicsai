@@ -1,35 +1,14 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import { SITE, PRODUCTION_PARTNER_NOTE, waLink } from "@/lib/config";
-import { BUSINESS_ID, WEBSITE_ID } from "@/lib/schema";
+import { BUSINESS_ID, WEBSITE_ID, serializeJsonLd } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-const contactDescription = `Contact ${SITE.name} in Hyderabad for printing, packaging and design enquiries. Call, WhatsApp or email us. Serving Andhra Pradesh and Telangana.`;
-
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact Us",
   description: `Contact ${SITE.name} in Hyderabad for printing and packaging enquiries - phone, WhatsApp, email and business hours. Serving Andhra Pradesh and Telangana.`,
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    siteName: SITE.name,
-    type: "website",
-    locale: "en_IN",
-    title: `Contact ${SITE.name} | Printing & Packaging in Hyderabad`,
-    description: contactDescription,
-    url: `${SITE.url}/contact`,
-    images: [{
-      url: "/og-default.jpg",
-      width: 1200,
-      height: 630,
-      alt: "Contact Bhargavi Graphics in Hyderabad for printing and packaging enquiries",
-    }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Contact ${SITE.name} | Printing & Packaging in Hyderabad`,
-    description: contactDescription,
-    images: ["/og-default.jpg"],
-  },
-};
+  path: "/contact",
+  imageAlt: `Contact ${SITE.name} in Hyderabad for printing and packaging enquiries`,
+});
 
 export default function ContactPage() {
   const ldContact = {
@@ -55,7 +34,7 @@ export default function ContactPage() {
           <span><strong>Phone/WhatsApp:</strong> <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></span>
           <span><strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
           <span><strong>Hours:</strong> {SITE.hours}</span>
-          <span><strong>Location:</strong> <a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">Hyderabad, Telangana (View map)</a></span>
+          <span><strong>Office/Shop address:</strong> <a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">{SITE.address} (View map)</a></span>
         </div>
 
         <div className="section-block">
@@ -75,7 +54,7 @@ export default function ContactPage() {
           <h2>Service area</h2>
           <p>We serve customers across Andhra Pradesh and Telangana, with our base in Hyderabad.</p>
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldContact) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ldContact) }} />
       </div>
     </div>
   );

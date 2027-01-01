@@ -84,7 +84,7 @@ export default async function QuotationDetailPage({ params }: { params: Promise<
             <div>
               <div className="quotation-brand">{SITE.name}</div>
               <p className="small muted" style={{ margin: 0 }}>
-                Hyderabad, Telangana, India
+                {SITE.address}
                 <br />
                 {SITE.phoneDisplay} · {SITE.email}
               </p>

@@ -5,15 +5,15 @@ Goal: make Bhargavi Graphics easy for search engines and AI assistants to find, 
 ## What is already on the website
 
 - `robots.txt` explicitly allows `OAI-SearchBot`, `ChatGPT-User`, `GPTBot`, `PerplexityBot`, `Perplexity-User`, `ClaudeBot`, `Claude-User`, `Claude-SearchBot`, `Google-Extended` and `Applebot-Extended` on public pages, while blocking `/admin` and `/api/`.
-- `llms.txt` describes the business, contact details, 18 services in 6 categories, approved MOQ/timeline/pricing wording, key pages and the MCP endpoint.
+- `llms.txt` describes the business, contact details, 20 services in 6 categories, approved MOQ/timeline/pricing wording, key pages and the MCP endpoint.
 - Structured data on every page:
-  - `LocalBusiness` (`#business`) with address, city/state service area, coordinates, map link, hours, contact point and a `Service` catalog of all 18 services (no price/Offer data — quotations are manual).
+  - `LocalBusiness` (`#business`) with address, city/state service area, coordinates, map link, hours, contact point and a `Service` catalog of all 20 services (no price/Offer data — quotations are manual).
   - `WebSite` (`#website`) linked to the business.
   - Service pages: `Service` (provider linked by `@id`), `FAQPage`, `BreadcrumbList`.
   - Services hub and category pages: `CollectionPage` + `ItemList`, plus `FAQPage` on `/services`.
-  - Portfolio: `CollectionPage` + `ImageGallery` of 95 `ImageObject`s.
+  - Portfolio: `CollectionPage` + `ImageGallery` of 65 `ImageObject`s.
   - About/Contact: `AboutPage` / `ContactPage`; Guides: `Article` with publisher logo and breadcrumbs.
-- `sitemap.xml` lists all 41 public URLs; canonical URLs, Open Graph, Twitter cards, favicon and Apple touch icon are present.
+- `sitemap.xml` lists all 43 public URLs; canonical URLs, Open Graph, Twitter cards, favicon and Apple touch icon are present.
 - MCP endpoint `https://www.wedobulkprinting.in/api/mcp` initialises over Streamable HTTP and exposes 7 tools.
 
 Run the audit any time with:

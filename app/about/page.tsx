@@ -1,14 +1,15 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import { categories, products } from "@/lib/products";
 import { SITE, STATEMENTS, PRODUCTION_PARTNER_NOTE, waLink } from "@/lib/config";
-import { BUSINESS_ID, WEBSITE_ID } from "@/lib/schema";
+import { BUSINESS_ID, WEBSITE_ID, serializeJsonLd } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About Us",
   description: `About ${SITE.name} - a printing and packaging business in Hyderabad serving Andhra Pradesh and Telangana with custom printing, packaging and design support.`,
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+  imageAlt: `About ${SITE.name} — printing and packaging in Hyderabad`,
+});
 
 export default function AboutPage() {
   const ldAbout = {
@@ -70,6 +71,13 @@ export default function AboutPage() {
             We serve businesses across Andhra Pradesh and Telangana, working from Hyderabad. Delivery is by RTC Cargo,
             with transport charges paid by the customer.
           </p>
+          <p>
+            Our office/shop is at{" "}
+            <a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">
+              {SITE.address}
+            </a>
+            .
+          </p>
         </div>
 
         <div className="section-block">
@@ -79,7 +87,7 @@ export default function AboutPage() {
             <Link className="btn o" href="/contact">Contact Us</Link>
           </div>
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldAbout) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ldAbout) }} />
       </div>
     </div>
   );

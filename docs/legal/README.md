@@ -16,7 +16,7 @@
 ## Confirmed facts
 
 - Trade name: Bhargavi Graphics; contact person Rakesh Aala. No registered entity type, legal name or GSTIN confirmed - none may be invented. Not GST-registered.
-- Home-based business in Hyderabad, Telangana, India; only city/state published.
+- Office/shop address (owner-confirmed 1 Jan 2027): 11-19-73, Saroornagar, JB Colony, Kothapet, Hyderabad, Telangana 500035, India.
 - Service area: Andhra Pradesh and Telangana. Hours: Mon-Sat, 10:00 AM - 8:00 PM.
 - Public website email: rakesh@wedobulkprinting.in (unchanged).
 - Lead notification email: bhargavi.design.print@gmail.com (kept separate; not yet used in the site config).

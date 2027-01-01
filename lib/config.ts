@@ -29,11 +29,18 @@ export const SITE = {
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP || "919441230700").replace(/[^0-9]/g, ""),
   email: process.env.NEXT_PUBLIC_EMAIL || "rakesh@wedobulkprinting.in",
   contactName: "Rakesh Aala",
-  address: "Hyderabad, Telangana, India",
+  address: "11-19-73, Saroornagar, JB Colony, Kothapet, Hyderabad, Telangana 500035, India",
+  streetAddress: "11-19-73, Saroornagar, JB Colony, Kothapet",
+  locality: "Hyderabad",
+  region: "Telangana",
+  postalCode: "500035",
+  country: "IN",
+  geo: { latitude: 17.3590723, longitude: 78.5364549 },
   serviceArea: "Andhra Pradesh and Telangana",
   areaServed: ["Hyderabad", "Telangana", "Andhra Pradesh"],
   hours: "Mon-Sat: 10:00 AM - 8:00 PM",
-  mapLink: "https://www.google.com/maps?q=17.359108,78.536449",
+  mapLink:
+    "https://www.google.com/maps/search/11-19-73,+Saroornagar,+JB+Colony,+Kothapet,+Hyderabad,+Telangana+500035,+India/@17.3590723,78.5364549,17z?hl=en&entry=ttu",
   portfolio: `${SITE_URL}/portfolio`,
 };
 

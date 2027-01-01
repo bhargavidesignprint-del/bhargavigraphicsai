@@ -45,7 +45,7 @@ Existing project `bhargavigraphicsai` (ref `vbshcmsvkmarksjfmwxt`), `enquiries` 
 ## 3. One-pass verification after configuration
 
 - `vercel env ls --environment production` shows the expected names (no values).
-- Production deployment (only with owner approval) serves all 38 routes, the four legal pages, 18 services, mobile layout and security headers.
+- Production deployment (only with owner approval) serves all public routes, the legal pages, 20 services, mobile layout and security headers.
 - One test enquiry completes the end-to-end check above.
 - Rollback: the current Production deployment stays available to promote back if needed.
 

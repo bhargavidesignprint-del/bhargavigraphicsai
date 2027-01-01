@@ -19,8 +19,9 @@ account, property, listing or page has been verified or indexed.
   an owner post dated 21 Oct 2026 reading `Customized Calendars Printing... Min
   Order 1000.` The listing displays **Own this business?** (claim link opens
   `business.google.com` sign-in). Claim this existing listing; do not create a
-  duplicate. The owner must confirm the real address/hours and correct the name,
-  category and unapproved MOQ post to match section 1.
+  duplicate. The owner confirmed the office/shop address and supplied shop
+  photos on 1 Jan 2027; the listing still needs the name, category, hours and
+  unapproved MOQ post corrected to match section 1 once claimed.
 - **Google web results** also show Instagram posts from existing accounts
   referencing the website; those accounts were not accessed or changed.
 - **Bing Maps:** public searches for the business name, phone and domain
@@ -44,21 +45,26 @@ account, property, listing or page has been verified or indexed.
 | Phone / WhatsApp | `+91 94412 30700` (`+919441230700`, `wa.me/919441230700`) |
 | Contact person | Rakesh Aala |
 | Hours | Mon-Sat: 10:00 AM - 8:00 PM |
-| Public location | Hyderabad, Telangana, India |
+| Office/Shop address | 11-19-73, Saroornagar, JB Colony, Kothapet, Hyderabad, Telangana 500035, India (owner-confirmed) |
 | Service area | Andhra Pradesh and Telangana |
-| Map reference | `https://www.google.com/maps?q=17.359108,78.536449` |
-| Primary services | 18 services in 6 categories (see below) |
+| Map reference | `https://www.google.com/maps/search/11-19-73,+Saroornagar,+JB+Colony,+Kothapet,+Hyderabad,+Telangana+500035,+India/@17.3590723,78.5364549,17z` |
+| Geo coordinates | 17.3590723, 78.5364549 |
+| Primary services | 20 services in 6 categories (see below) |
 
 Important limits:
 
-- The website publishes **only** "Hyderabad, Telangana, India" - no street
-  address is published. If a profile needs a street address or storefront,
-  use only the owner's real, verifiable address from business records. Do not
-  invent or borrow an address.
-- The website states only Mon-Sat hours. Confirm Sunday/holiday hours with the
-  owner before entering them in a profile.
-- Use the same name, phone, website and service area everywhere. Do not add
-  keywords to the business name or create duplicate listings.
+- The office/shop address above was confirmed by the owner on 1 Jan 2027 and
+  is now published on the website (contact page, footer, legal contact
+  sections and `LocalBusiness` structured data). Use this exact address for
+  Google Business Profile and Bing Places; do not add landmark wording unless
+  the owner confirms it.
+- The owner supplied genuine shop photos on 1 Jan 2027 for the business
+  profile (exterior signage and printing-services board). Upload only those
+  owner-supplied photos; do not use stock or unrelated images.
+- The website and business profile state only Mon-Sat hours. Confirm
+  Sunday/holiday hours with the owner before entering them in a profile.
+- Use the same name, phone, website, address and service area everywhere. Do
+  not add keywords to the business name or create duplicate listings.
 - Description wording must keep the production disclosure: printing is arranged
   through production partners and Bhargavi Graphics coordinates requirements,
   design support, proofing and delivery. Never claim factory/machinery ownership,
@@ -68,8 +74,9 @@ Important limits:
 
 > Bhargavi Graphics provides printing and packaging coordination for businesses
 > in Hyderabad, Andhra Pradesh and Telangana. Services include packaging and
-> cardboard box printing, labels and stickers, pouches, brochures, flyers,
-> letterheads, visiting cards, bill books, ID cards, OP files and report covers,
+> cardboard box printing, flute board, labels and stickers, pouches, brochures,
+> flyers, offset and digital printing, letterheads, visiting cards, bill books,
+> ID cards, OP files and report covers,
 > flex and vinyl printing, hoardings, stall branding, standees, cloth and
 > T-shirt printing, screen printing, jute carry bags, gift items and key chains.
 > Printing is arranged through production partners; Bhargavi Graphics
@@ -78,7 +85,7 @@ Important limits:
 > specifications and are confirmed in the quotation. Request a quotation at
 > https://www.wedobulkprinting.in/request-a-quote.
 
-### Services to list (18 published services)
+### Services to list (20 published services)
 
 - Packaging / Cardboard Bulk Printing
 - Flute Board Printing
@@ -86,6 +93,8 @@ Important limits:
 - Labels / Stickers
 - Brochures / Catalogues
 - Flyers / Pamphlets
+- Offset Printing
+- Digital Printing
 - Letterheads Printing
 - Visiting Cards
 - Bill Books / Voucher Books
@@ -105,13 +114,15 @@ Current on-site readiness:
 
 - `https://www.wedobulkprinting.in/robots.txt` points to the sitemap and allows
   crawling of public pages while disallowing `/admin` and `/api/`.
-- `https://www.wedobulkprinting.in/sitemap.xml` returns 200 and lists 41 public
+- `https://www.wedobulkprinting.in/sitemap.xml` returns 200 and lists 43 public
   `https://www.wedobulkprinting.in/...` URLs.
 - The Google HTML verification file is already deployed and live at
   `https://www.wedobulkprinting.in/googlefb857bc4b7f84560.html` (HTTP 200,
   body: `google-site-verification: googlefb857bc4b7f84560.html`).
 
-Steps (owner Google account required; not completed in this environment):
+Status (27 Dec 2026): property ownership verified and `sitemap.xml` submitted.
+Remaining: export the Performance baseline and Indexing/Pages report from the
+authenticated dashboard (see `docs/growth/01-search-visibility-baseline.md`).
 
 1. Open <https://search.google.com/search-console> and sign in with an account
    that owns/manages Bhargavi Graphics.
@@ -131,12 +142,14 @@ Steps (owner Google account required; not completed in this environment):
 
 Current on-site readiness:
 
-- The same `robots.txt` and 41-URL sitemap serve Bing.
+- The same `robots.txt` and 43-URL sitemap serve Bing.
 - No Bing verification file or `msvalidate.01` meta tag is currently present in
   the repository or live HTML. Do not claim Bing verification until one is
   added and the account shows verified.
 
-Steps (owner Microsoft/Bing account required; not completed here):
+Status (27 Dec 2026): Bing Webmaster Tools site added/verified and
+`sitemap.xml` submitted. Remaining: confirm indexing status inside the
+authenticated dashboard (see `docs/growth/01-search-visibility-baseline.md`).
 
 1. Open <https://www.bing.com/webmasters> and sign in.
 2. Add site `https://www.wedobulkprinting.in/`.
@@ -153,7 +166,7 @@ Steps (owner Microsoft/Bing account required; not completed here):
 
 - Key file: `public/ff87a1f0ffdb42a5b7476adea2a7f391.txt` (served at
   `https://www.wedobulkprinting.in/ff87a1f0ffdb42a5b7476adea2a7f391.txt`).
-- Submission uses all 41 URLs from `sitemap.xml` with host
+- Submission uses all 43 URLs from `sitemap.xml` with host
   `www.wedobulkprinting.in`, the key above and the key location URL above.
 - Endpoints: `https://api.indexnow.org/indexnow` and
   `https://www.bing.com/indexnow`.
@@ -180,16 +193,19 @@ Steps (owner Google account required; no listing created or edited here):
    `+91 94412 30700`; contact email `rakesh@wedobulkprinting.in` if the field is
    offered.
 4. Set the service area to **Hyderabad, Andhra Pradesh and Telangana** only.
-   If using a storefront address, enter only the owner's real verified address.
-   Confirm the current listing address (`Saroornagar...`) is still correct; if
-   not, correct it rather than publishing an unverified address on the website.
-5. Update hours to `Mon-Sat: 10:00 AM - 8:00 PM` only after confirming
-   Sunday/holiday hours; replace `Open 24 hours` if that is inaccurate.
-6. Add the copy-ready description and the 18 services above. Remove or correct
+   Enter the owner-confirmed office/shop address from section 1 exactly:
+   `11-19-73, Saroornagar, JB Colony, Kothapet, Hyderabad, Telangana 500035`.
+   Do not keep the old Google-generated landmark wording unless the owner
+   confirms it.
+5. Update hours to `Mon-Sat: 10:00 AM - 8:00 PM`; replace `Open 24 hours`
+   because that is inaccurate. Sunday/holiday hours still need owner
+   confirmation before they are entered.
+6. Add the copy-ready description and the 20 services above. Remove or correct
    the 21 Oct 2026 owner post claiming `Min Order 1000.` Do not add prices,
    MOQs, guarantees or review claims.
 7. Upload only genuine business/work/design photos the owner has the right to
-   use. Do not use stock or unrelated photos.
+   use. The owner supplied shop exterior/photos on 1 Jan 2027; use those and
+   other genuine work photos. Do not use stock or unrelated photos.
 8. Complete Google's verification process and record the status only after the
    dashboard shows **Verified**.
 
@@ -203,7 +219,7 @@ Steps (owner Microsoft account required; no listing created or edited here):
    keep name, phone, website, hours, categories, description and services
    consistent with section 1. Otherwise create the listing manually with the
    same facts.
-3. Keep the description, 18 services and production disclosure identical to
+3. Keep the description, 20 services and production disclosure identical to
    the website. Do not invent prices, attributes, awards or reviews.
 4. Complete Bing's verification and record completion only when Bing shows the
    listing as verified.
@@ -229,19 +245,15 @@ curl.exe -sS https://www.wedobulkprinting.in/ff87a1f0ffdb42a5b7476adea2a7f391.tx
 
 ## 8. Current blockers
 
-- No authenticated Google Search Console, Bing Webmaster Tools, Google Business
-  Profile or Bing Places session is available in this environment, so sitemap
-  submission inside those dashboards, authoritative index-coverage checks and
-  profile claim/verification have **not** been completed.
+- An authenticated Google Search Console or Bing Webmaster Tools session is
+  currently needed to export the first Performance and Indexing baseline; the
+  properties and sitemap submissions are already done.
 - Google Business Profile has an existing unclaimed listing with conflicting
   name, category, hours, address and MOQ post. Claiming requires the owner's
-  Google sign-in and Google verification; owner must confirm the real street
-  address and hours before edits.
-- Bing Webmaster Tools verification needs either a Google Search Console import
-  from the owner's account or a Bing-issued verification file/meta tag/DNS
-  record.
-- Bing Places needs the owner's Microsoft sign-in, real business details and
+  Google sign-in and Google verification. The owner confirmed the office/shop
+  address and photo rights on 1 Jan 2027; Sunday/holiday hours still need
+  confirmation before the hours can be corrected.
+- Bing Places needs the owner's Microsoft sign-in, business details and
   verification. IndexNow notifies Bing of URLs only; it does not create or
   verify a Bing Places listing.
-- The website publishes no street address and only Mon-Sat hours. Do not
-  invent or borrow an address, Sunday/holiday hours, photos or reviews.
+- Do not invent or borrow Sunday/holiday hours, reviews, MOQs or prices.

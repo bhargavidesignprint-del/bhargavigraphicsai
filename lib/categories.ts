@@ -1,9 +1,9 @@
 /**
  * Service categories for the Bhargavi Graphics catalogue.
  *
- * Six approved categories, covering the 18 existing services. The 12 additional
- * service slots are pending owner confirmation and are intentionally not listed
- * here or published anywhere on the site.
+ * Six approved categories, covering the 20 owner-approved services. Ten
+ * additional service slots remain pending owner confirmation and are
+ * intentionally not listed here or published anywhere on the site.
  */
 
 export const CATEGORY_SLUGS = [

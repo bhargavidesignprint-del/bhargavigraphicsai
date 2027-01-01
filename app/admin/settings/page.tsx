@@ -5,6 +5,7 @@ import { isAuthorizedHeader } from "@/lib/admin-auth";
 import { listOps } from "@/lib/ops";
 import rateCardJson from "@/data/rate-card.json";
 import type { RateCard } from "@/lib/pricing";
+import { products } from "@/lib/products";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -78,7 +79,7 @@ export default async function AdminSettingsPage() {
         <section className="section-block">
           <h2>Rate card</h2>
           <p>
-            {configuredServices} of 18 services configured · wastage{" "}
+            {configuredServices} of {products.length} services configured · wastage{" "}
             {card.defaults.wastagePct === null ? "not set" : `${card.defaults.wastagePct}%`} · margin{" "}
             {card.defaults.marginPct === null ? "not set" : `${card.defaults.marginPct}%`} ·{" "}
             {card.confirmed ? "owner-confirmed" : "not confirmed"}. Manage it on the{" "}

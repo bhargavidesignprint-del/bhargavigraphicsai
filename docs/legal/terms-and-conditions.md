@@ -65,6 +65,6 @@ These terms are governed by the laws of India, and the courts at Hyderabad, Tela
 
 ## Contact
 
-Bhargavi Graphics, Hyderabad, Telangana, India.
+Bhargavi Graphics, 11-19-73, Saroornagar, JB Colony, Kothapet, Hyderabad, Telangana 500035, India.
 Email: rakesh@wedobulkprinting.in Â· Phone/WhatsApp: +91 94412 30700
 

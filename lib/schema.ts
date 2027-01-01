@@ -24,9 +24,11 @@ export function serializeJsonLd(data: unknown): string {
 
 export const postalAddress = {
   "@type": "PostalAddress",
-  addressLocality: "Hyderabad",
-  addressRegion: "Telangana",
-  addressCountry: "IN",
+  streetAddress: SITE.streetAddress,
+  addressLocality: SITE.locality,
+  addressRegion: SITE.region,
+  postalCode: SITE.postalCode,
+  addressCountry: SITE.country,
 } as const;
 
 const areaServed = [
@@ -68,7 +70,7 @@ export function businessNode() {
     },
     image: [`${SITE.url}/og-default.jpg`, `${SITE.url}/logo.png`],
     address: postalAddress,
-    geo: { "@type": "GeoCoordinates", latitude: 17.359108, longitude: 78.536449 },
+    geo: { "@type": "GeoCoordinates", latitude: SITE.geo.latitude, longitude: SITE.geo.longitude },
     hasMap: SITE.mapLink,
     areaServed,
     openingHoursSpecification: [

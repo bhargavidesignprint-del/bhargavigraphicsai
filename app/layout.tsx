@@ -4,8 +4,9 @@ import Script from "next/script";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { SITE, PRODUCTION_PARTNER_NOTE, waLink } from "@/lib/config";
-import { businessNode, websiteNode } from "@/lib/schema";
+import { businessNode, websiteNode, serializeJsonLd } from "@/lib/schema";
 import MobileNav from "@/components/MobileNav";
+import AnalyticsEvents from "@/components/AnalyticsEvents";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -81,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div className="footer-title">Contact</div>
               <p><a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></p>
               <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-              <p><a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">Hyderabad, Telangana (View map)</a></p>
+              <p><a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">{SITE.address} (View map)</a></p>
               <p className="muted small">{SITE.hours}</p>
               <p className="muted small">Serving {SITE.serviceArea}</p>
             </div>
@@ -106,9 +107,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </footer>
 
         <a className="wa-float" href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">WhatsApp</a>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ld) }} />
         {ga && (
           <>
+            <AnalyticsEvents />
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} strategy="afterInteractive" />
             <Script id="ga" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}');`}</Script>
           </>

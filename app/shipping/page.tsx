@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { SITE } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Delivery & Shipping Policy",
   description: `Delivery area, RTC Cargo dispatch, transport charges and receipt inspection for ${SITE.name} orders.`,
-  alternates: { canonical: "/shipping" },
-};
+  path: "/shipping",
+  imageAlt: `${SITE.name} delivery and shipping policy`,
+});
 
 const UPDATED = "23 December 2026";
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { products, faqs } from "@/lib/products";
 import { SITE, PRODUCTION_PARTNER_NOTE, waLink } from "@/lib/config";
-import { BUSINESS_ID, WEBSITE_ID } from "@/lib/schema";
+import { BUSINESS_ID, WEBSITE_ID, serializeJsonLd } from "@/lib/schema";
 import ServiceGroups from "@/components/ServiceGroups";
 
 export const metadata: Metadata = {
@@ -13,14 +13,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Printing & Packaging Services in Hyderabad | ${SITE.name}`,
     description:
-      "Packaging, commercial print, stationery, healthcare print, signage and promotional printing — 18 services in six categories. Request a quotation.",
+      "Packaging, commercial print, stationery, healthcare print, signage and promotional printing — 20 services in six categories. Request a quotation.",
     url: `${SITE.url}/services`,
     images: [{ url: "/og-default.jpg", width: 1200, height: 630, alt: `${SITE.name} — printing services` }],
   },
   twitter: {
     card: "summary_large_image",
     title: `Printing & Packaging Services in Hyderabad | ${SITE.name}`,
-    description: "Packaging, commercial print, stationery, healthcare print, signage and promotional printing — 18 services in six categories.",
+    description: "Packaging, commercial print, stationery, healthcare print, signage and promotional printing — 20 services in six categories.",
     images: ["/og-default.jpg"],
   },
 };
@@ -103,6 +103,15 @@ export default function ServicesPage() {
         </section>
 
         <section className="section-block">
+          <h2>Planning your print order</h2>
+          <p className="muted">
+            Not sure which service fits? Share your product, quantity, size and delivery location and we will confirm
+            the right option and quotation. You can also browse <Link href="/portfolio">design samples in the portfolio</Link>{" "}
+            or read the <Link href="/blog">printing guides</Link> for practical buying advice.
+          </p>
+        </section>
+
+        <section className="section-block">
           <div className="card cta-inline">
             <div>
               <h2>Have a printing requirement?</h2>
@@ -115,9 +124,9 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldItemList) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldBreadcrumb) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldFAQ) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ldItemList) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ldBreadcrumb) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ldFAQ) }} />
       </div>
     </div>
   );

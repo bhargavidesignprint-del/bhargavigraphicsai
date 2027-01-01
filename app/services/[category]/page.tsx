@@ -4,7 +4,10 @@ import type { Metadata } from "next";
 import { categories, productsByCategory, serviceGallery } from "@/lib/products";
 import { findCategory } from "@/lib/categories";
 import { SITE, STATEMENTS, PRODUCTION_PARTNER_NOTE, waLink } from "@/lib/config";
-import { BUSINESS_ID, WEBSITE_ID } from "@/lib/schema";
+import { BUSINESS_ID, WEBSITE_ID, serializeJsonLd } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
+import { getCategoryGuidance } from "@/lib/category-content";
+import { getPost } from "@/app/blog/data";
 import SiteImage from "@/components/SiteImage";
 
 export const dynamicParams = false;
@@ -16,23 +19,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
   const c = findCategory(category);
   if (!c) return { title: "Page not found" };
-  return {
+  return pageMetadata({
     title: c.metaTitle,
     description: c.metaDescription,
-    alternates: { canonical: `/services/${c.slug}` },
-    openGraph: {
-      title: `${c.metaTitle} | ${SITE.name}`,
-      description: c.metaDescription,
-      url: `${SITE.url}/services/${c.slug}`,
-      images: [{ url: "/og-default.jpg", width: 1200, height: 630, alt: `${SITE.name} — ${c.name}` }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${c.metaTitle} | ${SITE.name}`,
-      description: c.metaDescription,
-      images: ["/og-default.jpg"],
-    },
-  };
+    path: `/services/${c.slug}`,
+    imageAlt: `${SITE.name} — ${c.name}`,
+  });
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -41,6 +33,10 @@ export default async function CategoryPage({ params }: Props) {
   if (!c) notFound();
   const items = productsByCategory(c.slug);
   const otherCategories = categories.filter((x) => x.slug !== c.slug);
+  const guidance = getCategoryGuidance(c.slug);
+  const guides = (guidance?.guideSlugs || [])
+    .map((slug) => getPost(slug))
+    .filter((post): post is NonNullable<typeof post> => Boolean(post));
 
   const ldCollection = {
     "@context": "https://schema.org",
@@ -171,6 +167,35 @@ export default async function CategoryPage({ params }: Props) {
           </p>
         )}
 
+        {guidance && (
+          <section className="section-block">
+            <h2>Buying guidance for {c.name}</h2>
+            <p>{guidance.intro}</p>
+            <ul className="checklist">
+              {guidance.tips.map((tip) => (
+                <li key={tip}>{tip}</li>
+              ))}
+            </ul>
+            <p className="muted small">
+              Browse <Link href="/portfolio">{guidance.portfolioLabel}</Link>,{" "}
+              <Link href="/request-a-quote">request a quote</Link> or{" "}
+              <Link href="/services">compare all services</Link>.
+            </p>
+            {guides.length > 0 && (
+              <p className="muted small">
+                Related guides:{" "}
+                {guides.map((post, index) => (
+                  <span key={post.slug}>
+                    {index > 0 && (index === guides.length - 1 ? " and " : ", ")}
+                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                  </span>
+                ))}
+                .
+              </p>
+            )}
+          </section>
+        )}
+
         <section className="section-block">
           <h2>Other service categories</h2>
           <div className="category-links">
@@ -185,8 +210,8 @@ export default async function CategoryPage({ params }: Props) {
           </div>
         </section>
 
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldCollection) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldBreadcrumb) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ldCollection) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ldBreadcrumb) }} />
       </div>
     </div>
   );

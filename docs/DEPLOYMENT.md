@@ -81,7 +81,7 @@ Replace `<base>` with `https://<project>.vercel.app`:
 | `GET <base>/` | 200, Bhargavi site loads, header `x-content-type-options: nosniff`, no `x-powered-by` |
 | `GET <base>/robots.txt` | `Disallow: /admin`, `Disallow: /api/` |
 | `GET <base>/llms.txt` | 200, lists services + `/api/mcp` |
-| `GET <base>/sitemap.xml` | includes 18 services + 6 blog posts |
+| `GET <base>/sitemap.xml` | includes 20 services + 6 blog posts |
 | `POST <base>/api/mcp` initialize | 200 JSON, `serverInfo.name = "bhargavi-graphics"` (see `docs/CHATGPT_MCP_SETUP.md`) |
 | `POST <base>/api/mcp` `tools/list` | 7 tools |
 | `GET <base>/admin` (no auth) | 401 with `WWW-Authenticate: Basic` |

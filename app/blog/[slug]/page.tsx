@@ -5,7 +5,7 @@ import { Fragment, type ReactNode } from "react";
 import { blogPosts, getPost } from "../data";
 import { formatDate } from "../format";
 import { SITE, PRODUCTION_PARTNER_NOTE } from "@/lib/config";
-import { BUSINESS_ID, WEBSITE_ID } from "@/lib/schema";
+import { BUSINESS_ID, WEBSITE_ID, serializeJsonLd } from "@/lib/schema";
 import { findProduct } from "@/lib/products";
 
 export const dynamicParams = false;
@@ -214,8 +214,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <p className="muted small" style={{ marginTop: 32, textAlign: "center" }}>
           <Link href="/blog">← Back to all guides</Link>
         </p>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldArticle) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldBreadcrumb) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ldArticle) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ldBreadcrumb) }} />
       </div>
     </div>
   );

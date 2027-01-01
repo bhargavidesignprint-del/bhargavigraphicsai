@@ -1,8 +1,8 @@
 # Bhargavi Graphics — Service Catalogue Structure (Internal)
 
 > Status: internal reference. This document is not published on the website.
-> Wave 1 implements **six approved categories** covering the **18 existing services only**.
-> The **12 additional service slots are pending** owner confirmation and are **not** published anywhere on the site, MCP server, `llms.txt`, or sitemap.
+> The catalogue currently publishes **six approved categories** covering **20 owner-approved services**.
+> Additional candidate services are **not** published anywhere on the site, MCP server, `llms.txt`, or sitemap until the owner confirms their names, scope, URLs and specifications.
 
 ## Approved general statements
 
@@ -25,19 +25,19 @@ These three statements are used everywhere a general MOQ, timeline or pricing st
 - Breadcrumbs: Home › Services › Category › Service.
 - Header navigation "Services" points to `/services`; the homepage lists services grouped by category.
 
-## Categories and existing services (18)
+## Categories and approved services (20)
 
-| Category | Slug | Existing services (root URLs unchanged) | Existing count | Pending slots |
-| --- | --- | --- | --- | --- |
-| Packaging & Labels | `packaging-labels` | Packaging / Cardboard Bulk Printing (`/packaging-cardboard-bulk-printing`), Flute Board Printing (`/flute-board-printing`), Packing Pouches Printing (`/pouches-printing`), Labels / Stickers (`/labels-stickers-printing`) | 4 | 2 |
-| Commercial & Marketing Print | `commercial-printing` | Brochures / Catalogues (`/brochure-printing`), Flyers / Pamphlets (`/flyers-pamphlets`) | 2 | 3 |
-| Business Stationery & Cards | `business-stationery` | Letterheads Printing (`/letterhead-printing`), Visiting Cards (`/visiting-card-printing`), Bill Books / Voucher Books (`/bill-books`), ID Cards (`/id-cards`) | 4 | 2 |
-| Healthcare & Institutional Printing | `healthcare-printing` | OP Files, X-Ray Covers, Report Covers (`/report-covers-files`) | 1 | 1 |
-| Signage & Displays | `signage-displays` | Flex & Vinyl Printing (`/flex-vinyl-printing`), Hoarding / Stalls / Standees Making (`/hoarding-stalls-standees`) | 2 | 2 |
-| Apparel, Bags & Promotional | `apparel-bags-promotional` | Cloth Printing (T-Shirts & Cloth Flags) (`/cloth-printing`), Screen Printing (`/screen-printing`), Jute Bags / Carry Bags Printing (`/jute-carry-bags-printing`), Gift Items Printing (`/gift-items-printing`), Key Chains Printing (`/key-chains-printing`) | 5 | 2 |
-| **Total** | | | **18** | **12** |
+| Category | Slug | Approved services (root URLs unchanged) | Count |
+| --- | --- | --- | --- |
+| Packaging & Labels | `packaging-labels` | Packaging / Cardboard Bulk Printing (`/packaging-cardboard-bulk-printing`), Flute Board Printing (`/flute-board-printing`), Packing Pouches Printing (`/pouches-printing`), Labels / Stickers (`/labels-stickers-printing`) | 4 |
+| Commercial & Marketing Print | `commercial-printing` | Brochures / Catalogues (`/brochure-printing`), Flyers / Pamphlets (`/flyers-pamphlets`), Offset Printing (`/offset-printing-hyderabad`), Digital Printing (`/digital-printing-hyderabad`) | 4 |
+| Business Stationery & Cards | `business-stationery` | Letterheads Printing (`/letterhead-printing`), Visiting Cards (`/visiting-card-printing`), Bill Books / Voucher Books (`/bill-books`), ID Cards (`/id-cards`) | 4 |
+| Healthcare & Institutional Printing | `healthcare-printing` | OP Files, X-Ray Covers, Report Covers (`/report-covers-files`) | 1 |
+| Signage & Displays | `signage-displays` | Flex & Vinyl Printing (`/flex-vinyl-printing`), Hoarding / Stalls / Standees Making (`/hoarding-stalls-standees`) | 2 |
+| Apparel, Bags & Promotional | `apparel-bags-promotional` | Cloth Printing (T-Shirts & Cloth Flags) (`/cloth-printing`), Screen Printing (`/screen-printing`), Jute Bags / Carry Bags Printing (`/jute-carry-bags-printing`), Gift Items Printing (`/gift-items-printing`), Key Chains Printing (`/key-chains-printing`) | 5 |
+| **Total** | | | **20** |
 
-## Pending slots (12) — NOT confirmed, NOT published
+## Pending / candidate services — NOT confirmed, NOT published
 
 These are placeholders from the earlier planning discussion. They must not be added to `lib/products.ts`, `lib/categories.ts`, `mcp-server/src/services.ts`, `llms.txt`, the sitemap or any page until the owner confirms the actual service names, scope, URLs and specifications.
 
@@ -58,7 +58,7 @@ These are placeholders from the earlier planning discussion. They must not be ad
 
 ## Business information still needed (owner confirmation)
 
-- Confirmed list of the 12 additional services (names, descriptions, uses, categories, URL slugs).
+- Confirmed list of any additional services (names, descriptions, uses, categories, URL slugs).
 - Per-service confirmed MOQ / timeline rules if any service should differ from the general statements.
 - Full registered business name, complete shop address with PIN code, Google Business Profile link and social profiles for NAP consistency.
 - Delivery, payment, cancellation/reprint and tax/legal details for policy drafts.
@@ -68,8 +68,8 @@ These are placeholders from the earlier planning discussion. They must not be ad
 ## Files that define the catalogue
 
 - `lib/categories.ts` — six categories (slug, name, short description, intro, SEO title/description).
-- `lib/products.ts` — 18 services, galleries, related services, recommendation rules, shared FAQs.
+- `lib/products.ts` — 20 services, galleries, related services, recommendation rules, shared FAQs.
 - `lib/config.ts` — `SITE` details and `STATEMENTS` (approved wording).
 - `mcp-server/src/services.ts` — standalone MCP server mirror (kept in sync; verified by `scripts/test-catalogue.ts`).
-- `public/llms.txt` — AI discovery summary (18 services, six categories, approved wording).
+- `public/llms.txt` — AI discovery summary (20 services, six categories, approved wording).
 - `scripts/test-catalogue.ts` — catalogue consistency tests (`npm run test:catalogue`).

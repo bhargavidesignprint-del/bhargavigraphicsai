@@ -824,8 +824,10 @@ async function main() {
     assert.ok(business["@id"].endsWith("#business"));
     assert.equal(business.email, "rakesh@wedobulkprinting.in");
     assert.equal(business.telephone, "+919441230700");
+    assert.equal(business.address.streetAddress, "11-19-73, Saroornagar, JB Colony, Kothapet");
     assert.equal(business.address.addressLocality, "Hyderabad");
     assert.equal(business.address.addressRegion, "Telangana");
+    assert.equal(business.address.postalCode, "500035");
     assert.ok(business.areaServed.some((a) => a.name === "Andhra Pradesh"));
     assert.ok(business.areaServed.some((a) => a.name === "Telangana"));
     assert.ok(business.geo.latitude && business.geo.longitude);
@@ -1056,10 +1058,12 @@ async function main() {
       assert.equal(res.status, 200, `parity page ${path}`);
       const html = await res.text();
       assert.match(html, /<h1>/, `${path} should have an h1`);
-      assert.ok(!/Saroornagar/.test(html), `${path} must not publish the old shop address`);
     }
     assert.match(await (await fetch(`${base}/about`)).text(), /Andhra Pradesh and Telangana/);
-    assert.match(await (await fetch(`${base}/contact`)).text(), /rakesh@wedobulkprinting\.in/);
+    const contactHtml = await (await fetch(`${base}/contact`)).text();
+    assert.match(contactHtml, /rakesh@wedobulkprinting\.in/);
+    assert.match(contactHtml, /11-19-73, Saroornagar, JB Colony, Kothapet, Hyderabad, Telangana 500035/);
+    assert.match(contactHtml, /google\.com\/maps/);
     assert.match(await (await fetch(`${base}/portfolio`)).text(), /\/portfolio\/ads\/ads-01\.jpg/);
 
     const icon = await fetch(`${base}/icon.png`);

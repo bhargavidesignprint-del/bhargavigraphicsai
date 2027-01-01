@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { SITE, PRODUCTION_PARTNER_NOTE } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Terms & Conditions",
   description: `Terms for using the ${SITE.name} website and ordering custom printing, packaging and design work.`,
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+  imageAlt: `${SITE.name} terms and conditions`,
+});
 
 const UPDATED = "23 December 2026";
 
@@ -96,7 +97,7 @@ export default function TermsPage() {
 
       <h2>Contact</h2>
       <p>
-        Bhargavi Graphics, Hyderabad, Telangana, India.
+        Bhargavi Graphics, {SITE.address}.
         <br />
         Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         <br />

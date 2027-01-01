@@ -5,6 +5,7 @@ import Link from "next/link";
 import { products, categories, productsByCategory } from "@/lib/products";
 import { SITE, STATEMENTS, waLink } from "@/lib/config";
 import { channelFromAttribution, type Attribution } from "@/lib/attribution";
+import { trackEvent } from "@/lib/analytics";
 
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
 const MAX_FILE_LABEL = "4 MB";
@@ -129,11 +130,19 @@ export default function QuoteForm({ product, attribution }: { product?: string; 
         throw new Error(j.error || fallbackMsg);
       }
       setSt("ok");
+      trackEvent("generate_lead", {
+        channel: attr.channel,
+        utm_source: attr.utm_source,
+        utm_medium: attr.utm_medium,
+        utm_campaign: attr.utm_campaign,
+        source_page: attr.landing_page,
+      });
     } catch (x) {
       const msgText = x instanceof Error && x.message ? x.message : "";
       setSt("err");
       setFallbackUrl(waUrl);
       if (/not configured/i.test(msgText) && waUrl) {
+        trackEvent("whatsapp_click", { source_page: window.location.pathname, link_text: "quote_form_fallback" });
         window.open(waUrl, "_blank");
         setMsg("Online form submission is being set up. Your enquiry was opened in WhatsApp so you can send it now.");
         return;

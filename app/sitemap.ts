@@ -9,7 +9,7 @@ import { SITE } from "@/lib/config";
  * own published/updated dates. Avoids `new Date()` so sitemap lastModified only
  * changes when content actually changes.
  */
-const CONTENT_UPDATED = new Date("2026-12-24T00:00:00.000Z");
+const CONTENT_UPDATED = new Date("2027-01-01T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [

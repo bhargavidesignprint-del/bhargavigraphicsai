@@ -156,6 +156,7 @@ await check("llms.txt describes the business, 20 services, contact email, approv
   assert(text.includes("Bhargavi Graphics"), "missing business name");
   assert(text.includes("20 services"), "missing 20 services count");
   assert(text.includes(EXPECTED_EMAIL), "missing public email");
+  assert(text.includes("11-19-73, Saroornagar, JB Colony, Kothapet, Hyderabad, Telangana 500035"), "missing confirmed street address");
   assert(!text.includes(OLD_EMAIL), "contains old Gmail address");
   for (const s of STATEMENTS) assert(text.includes(s), `missing approved statement: ${s.slice(0, 40)}…`);
   for (const slug of ["packaging-labels", "commercial-printing", "business-stationery", "healthcare-printing", "signage-displays", "apparel-bags-promotional"]) {
@@ -207,6 +208,8 @@ await check("homepage has complete SEO/social metadata and LocalBusiness + WebSi
   assert(business.email === EXPECTED_EMAIL, `business email is ${business.email}`);
   assert(business.telephone, "business telephone missing");
   assert(business.address?.addressLocality === "Hyderabad" && business.address?.addressRegion === "Telangana", "address incomplete");
+  assert(business.address?.streetAddress === "11-19-73, Saroornagar, JB Colony, Kothapet", "street address missing or wrong");
+  assert(business.address?.postalCode === "500035", "postal code missing or wrong");
   assert(business.geo?.latitude && business.geo?.longitude, "geo coordinates missing");
   assert(business.hasMap, "hasMap missing");
   assert(business.openingHoursSpecification?.length >= 1, "opening hours missing");

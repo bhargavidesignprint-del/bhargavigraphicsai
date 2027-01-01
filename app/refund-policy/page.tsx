@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { SITE } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Cancellation & Reprint Policy",
   description: `Cancellation, reprint and refund terms for custom printing orders from ${SITE.name}.`,
-  alternates: { canonical: "/refund-policy" },
-};
+  path: "/refund-policy",
+  imageAlt: `${SITE.name} cancellation and reprint policy`,
+});
 
 const UPDATED = "23 December 2026";
 

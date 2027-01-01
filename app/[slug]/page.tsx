@@ -15,7 +15,10 @@ import { findCategory } from "@/lib/categories";
 import QuoteForm from "@/components/QuoteForm";
 import SiteImage from "@/components/SiteImage";
 import { waLink, SITE, STATEMENTS, PRODUCTION_PARTNER_NOTE } from "@/lib/config";
-import { businessRef } from "@/lib/schema";
+import { businessRef, serializeJsonLd } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
+import { getServiceContent } from "@/lib/service-content";
+import { getPost } from "@/app/blog/data";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => products.map((p) => ({ slug: p.slug }));
@@ -42,19 +45,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description =
     SERVICE_META_DESCRIPTIONS[p.slug] ||
     `${p.short} Printing arranged through production partners by ${SITE.name}, Hyderabad. Request a quotation.`;
-  const ogImage = { url: "/og-default.jpg", width: 1200, height: 630, alt: `${p.name} — ${SITE.name}` };
-  return {
+  return pageMetadata({
     title,
     description,
-    alternates: { canonical: `/${p.slug}` },
-    openGraph: {
-      title: `${title} | ${SITE.name}`,
-      description,
-      url: `${SITE.url}/${p.slug}`,
-      images: [ogImage],
-    },
-    twitter: { card: "summary_large_image", title: `${title} | ${SITE.name}`, description, images: ["/og-default.jpg"] },
-  };
+    path: `/${p.slug}`,
+    imageAlt: `${p.name} — ${SITE.name}`,
+  });
 }
 
 export default async function Page({ params }: Props) {
@@ -64,7 +60,9 @@ export default async function Page({ params }: Props) {
   const related = relatedServices(p.slug, 3);
   const category = findCategory(p.category);
   const gallery = serviceGallery(p);
-  const pageFaqs = [...serviceFaqs(p), ...faqs];
+  const content = getServiceContent(p.slug);
+  const guide = content?.guideSlug ? getPost(content.guideSlug) : undefined;
+  const pageFaqs = [...serviceFaqs(p), ...(content?.buyerFaqs || []), ...faqs];
 
   // Quote-based service: no price or Offer is published, because pricing depends
   // on quantity, material, GSM, size, printing and finishing requirements.
@@ -163,6 +161,9 @@ export default async function Page({ params }: Props) {
             </div>
           ))}
         </div>
+        <p className="muted small">
+          Images are design samples. Share your artwork or requirements and we will confirm the final print specification.
+        </p>
 
         <div className="split section-block">
           <div className="card content-card">
@@ -189,6 +190,38 @@ export default async function Page({ params }: Props) {
             </ul>
           </div>
         </div>
+
+        {content?.sections.map((section) => (
+          <section className="section-block" key={section.heading}>
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            {section.bullets && section.bullets.length > 0 && (
+              <ul className="checklist">
+                {section.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+
+        {content && (
+          <section className="section-block">
+            <h2>What to share for an accurate quote</h2>
+            <ul className="checklist">
+              {content.quoteChecklist.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="muted small">
+              Send these details through the <a href="#quote-form">quotation form</a> or{" "}
+              <Link href="/request-a-quote">request a quote</Link>. You can also view{" "}
+              <Link href="/portfolio">{content.portfolioLabel}</Link> for design inspiration.
+            </p>
+          </section>
+        )}
 
         <div style={{ margin: "40px 0" }} id="quote-form">
           <QuoteForm product={p.name} />
@@ -236,12 +269,17 @@ export default async function Page({ params }: Props) {
                 <Link href="/services">browse all services</Link>.
               </p>
             )}
+            {guide && (
+              <p className="muted small" style={{ marginTop: 8 }}>
+                Related guide: <Link href={`/blog/${guide.slug}`}>{guide.title}</Link>
+              </p>
+            )}
           </div>
         )}
 
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldService) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldBreadcrumb) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldFAQ) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ldService) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ldBreadcrumb) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(ldFAQ) }} />
       </div>
     </div>
   );

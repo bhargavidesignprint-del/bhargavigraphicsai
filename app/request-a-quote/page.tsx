@@ -1,14 +1,16 @@
 import QuoteForm from "@/components/QuoteForm";
 import PrintAssistant from "@/components/PrintAssistant";
 import { SITE, PRODUCTION_PARTNER_NOTE } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
 
 // Attribution (UTM/referrer) is resolved client-side in QuoteForm so this page
 // stays static and metadata renders in <head>.
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Request a Quote",
   description: `Request a printing quotation from ${SITE.name}. Share your product, quantity, size, and delivery location for a quick quote.`,
-  alternates: { canonical: "/request-a-quote" },
-};
+  path: "/request-a-quote",
+  imageAlt: `Request a printing quotation from ${SITE.name}`,
+});
 
 export default function QuotePage() {
   return (
