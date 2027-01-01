@@ -1060,6 +1060,17 @@ async function main() {
       assert.match(html, /<h1>/, `${path} should have an h1`);
     }
     assert.match(await (await fetch(`${base}/about`)).text(), /Andhra Pradesh and Telangana/);
+    const aboutHtml = await (await fetch(`${base}/about`)).text();
+    assert.match(aboutHtml, /\/shop\/bhargavi-graphics-exterior-signage\.jpg/, "about page should show shop signage photo");
+    assert.match(aboutHtml, /\/shop\/bhargavi-graphics-printing-services-board\.jpg/, "about page should show shop services-board photo");
+    for (const shopPhoto of [
+      "/shop/bhargavi-graphics-exterior-signage.jpg",
+      "/shop/bhargavi-graphics-printing-services-board.jpg",
+    ]) {
+      const res = await fetch(`${base}${shopPhoto}`);
+      assert.equal(res.status, 200, `shop photo ${shopPhoto}`);
+      assert.match(res.headers.get("content-type") || "", /image\/jpeg/, `shop photo content-type ${shopPhoto}`);
+    }
     const contactHtml = await (await fetch(`${base}/contact`)).text();
     assert.match(contactHtml, /rakesh@wedobulkprinting\.in/);
     assert.match(contactHtml, /11-19-73, Saroornagar, JB Colony, Kothapet, Hyderabad, Telangana 500035/);

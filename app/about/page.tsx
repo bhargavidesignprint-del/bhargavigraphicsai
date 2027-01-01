@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteImage from "@/components/SiteImage";
 import { categories, products } from "@/lib/products";
 import { SITE, STATEMENTS, PRODUCTION_PARTNER_NOTE, waLink } from "@/lib/config";
 import { BUSINESS_ID, WEBSITE_ID, serializeJsonLd } from "@/lib/schema";
@@ -77,6 +78,39 @@ export default function AboutPage() {
               {SITE.address}
             </a>
             .
+          </p>
+        </div>
+
+        <div className="section-block">
+          <h2>Our shop</h2>
+          <p>
+            Photos of the Bhargavi Graphics shop signage and printing-services board at our office/shop in Kothapet,
+            Hyderabad.
+          </p>
+          <div className="gallery">
+            <div className="card">
+              <SiteImage
+                src="/shop/bhargavi-graphics-exterior-signage.jpg"
+                alt="Bhargavi Graphics shop signage and printing-services board at the Kothapet, Hyderabad office/shop"
+                width={574}
+                height={1280}
+                sizes="(max-width: 700px) 100vw, 33vw"
+                loading="lazy"
+              />
+            </div>
+            <div className="card">
+              <SiteImage
+                src="/shop/bhargavi-graphics-printing-services-board.jpg"
+                alt="Bhargavi Graphics printing-services board listing brochures, bill books, ID cards, flex and packaging printing"
+                width={1276}
+                height={912}
+                sizes="(max-width: 700px) 100vw, 33vw"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <p className="muted small">
+            Signage photos show the services we coordinate; printing is arranged through production partners.
           </p>
         </div>
 

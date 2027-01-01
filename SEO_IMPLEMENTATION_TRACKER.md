@@ -111,7 +111,7 @@ Previous technical SEO work (metadata/schema/audit fixes) was merged via PR #1 (
 
 ---
 
-## Phase 8 — Business NAP, address, map and photo integration (ADDRESS DONE; PHOTO FILES BLOCKED)
+## Phase 8 — Business NAP, address, map and photo integration (ADDRESS DONE; SHOP PHOTOS INTEGRATED)
 
 | Task | Issue | Fix | Files | Tests / result |
 | --- | --- | --- | --- | --- |
@@ -120,7 +120,7 @@ Previous technical SEO work (metadata/schema/audit fixes) was merged via PR #1 (
 | 8.3 Structured data address | LocalBusiness had no street/pincode. | `postalAddress` includes full street address + postal code; geo updated. | `lib/schema.ts` | `test-http` and `check-ai-readiness` assertions updated; pending Phase 13 |
 | 8.4 AI/llms and MCP info | `llms.txt` and MCP only showed city/state. | Added full Address + Map lines to `public/llms.txt`; MCP `SITE.address` automatically returns full address (mirror updated). | `public/llms.txt`, `mcp-server/src/services.ts`, `lib/config.ts` | `check-ai-readiness` updated; pending Phase 13 |
 | 8.5 Legacy test guard | `test-http.mjs` previously asserted `/Saroornagar/` must not appear anywhere, based on unverified address state. | Replaced with assertions that Contact publishes the owner-confirmed full address and map link; updated business schema address assertions. | `scripts/test-http.mjs` | Pending Phase 13 |
-| 8.6 Shop photos on website/GBP | Owner attached shop photos in chat (exterior signage + services board) and confirmed photo rights; however images were not saved as local files in repo or temp folder, so they cannot be added to repo/uploaded programmatically from this session. | Documented photo rights and upload guidance in GBP playbook/runbook; website photo gallery update not performed pending image files. | `docs/SEO_SUBMISSION_AND_PROFILES.md`, `docs/growth/02-google-business-profile.md`, `docs/growth/README.md` | **BLOCKED** — files not present locally; upload in GBP once claimed or provide image files to repo |
+| 8.6 Shop photos on website/GBP | Owner attached shop photos in chat (exterior signage + services board) and confirmed photo rights; images saved to `public/shop/` and website gallery updated. | Shop photos placed in repo; GBP upload pending owner claim/verification. | `public/shop/bhargavi-graphics-exterior-signage.jpg`, `public/shop/bhargavi-graphics-printing-services-board.jpg`, `app/about/page.tsx`, `lib/schema.ts`, `scripts/test-http.mjs` | `typecheck` PASS; `test-http` PASS; 43/43 audit 0 warnings |
 
 ---
 
@@ -193,16 +193,16 @@ Commands executed 1 Jan 2027 after code changes:
 | 14.2 Production deployment | DONE (1 Jan 2027) | User supplied Vercel token (`vercel-seo.txt`); production deployment `dpl_AaHyFYbxpNgZog1vWLaDFatTmk8d` built and aliased to `https://www.wedobulkprinting.in`. Local `.vercel/project.json` orgId was stale (`team_Oa9x...`) and was updated to the token's project team (`team_cb9txaKYZFnHirnR5dpeuZkR`). Commits `321ba58` and `d793838` were pushed to GitHub `main`; the GitHub-triggered production build `dpl_26AFPjT3ziLMQussk5khgmKPmWku` also reached READY. |
 | 14.3 Post-deploy verification | DONE | Live `audit:site`: **0 issues, 0 warnings** (43/43 pages, 43/43 unique titles/descriptions, 43/43 JSON-LD parsed, 108 internal links). Live `check:ai`: **12/12 passed**. Live checks confirmed contact/footer/about show the full address, map link present, LocalBusiness schema includes `streetAddress` + `postalCode`, `llms.txt` has address, `robots.txt` has production sitemap URL. |
 | 14.4 Post-deploy submissions | PARTIAL | IndexNow: all 43 live sitemap URLs submitted once to `api.indexnow.org` and `www.bing.com` — both returned HTTP 200 (accepted; not a guarantee of indexing). GSC/Bing sitemap dashboard resubmission and indexing checks still require owner sign-in (tracked in Phases 9–10). |
-| 14.5 GBP / Bing Places execution | BLOCKED | See Phase 10; requires owner account access, verification, Sunday/holiday hours confirmation, and photo files upload. |
+| 14.5 GBP / Bing Places execution | PARTIAL (photos available locally) | Shop photos now in `public/shop/`; GBP claim/verification and profile edits require owner Google sign-in and Google verification; Sunday/holiday hours still need owner confirmation. |
 | 14.6 Ongoing monitoring | READY | Weekly/monthly cadence and CSV trackers saved in `docs/growth/`; GSC baseline stored outside repo. |
 
 ---
 
 ## Consolidated blocker list
 
-1. **Google Business Profile** — claim/verification and profile edits require owner Google sign-in and Google verification; Sunday/holiday hours still need owner confirmation; owner-supplied shop photo files are not available as local files in this session for upload.
+1. **Google Business Profile** — claim/verification and profile edits require owner Google sign-in and Google verification; Sunday/holiday hours still need owner confirmation; shop photos are now available in `public/shop/` for GBP upload once claimed.
 2. **Bing Places** — requires owner Microsoft sign-in and verification; complete only after GBP is verified.
 3. **Bing Webmaster Tools dashboard indexing data** — requires signed-in Microsoft/Bing session.
 4. **GA4** — confirm whether a measurement ID/property exists; add `NEXT_PUBLIC_GA_ID` in Vercel Production and verify events after deployment.
 5. **GSC/Bing dashboard sitemap resubmission and indexing checks** — require owner sign-in. IndexNow was already submitted for all 43 URLs with HTTP 200 acceptance.
-6. **Photo files** — attached in chat on 1 Jan 2027 but not written to repo/temp; upload directly in GBP or provide local image files if website/GBP integration is wanted.
+6. **Photo files** — attached in chat on 1 Jan 2027 and saved to `public/shop/`; website gallery updated in `about` page; repo now includes `public/shop/bhargavi-graphics-exterior-signage.jpg` and `public/shop/bhargavi-graphics-printing-services-board.jpg`.

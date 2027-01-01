@@ -68,7 +68,12 @@ export function businessNode() {
       contentUrl: `${SITE.url}/logo.png`,
       caption: SITE.name,
     },
-    image: [`${SITE.url}/og-default.jpg`, `${SITE.url}/logo.png`],
+    image: [
+      `${SITE.url}/og-default.jpg`,
+      `${SITE.url}/logo.png`,
+      `${SITE.url}/shop/bhargavi-graphics-exterior-signage.jpg`,
+      `${SITE.url}/shop/bhargavi-graphics-printing-services-board.jpg`,
+    ],
     address: postalAddress,
     geo: { "@type": "GeoCoordinates", latitude: SITE.geo.latitude, longitude: SITE.geo.longitude },
     hasMap: SITE.mapLink,
